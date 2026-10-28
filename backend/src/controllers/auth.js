@@ -1,6 +1,6 @@
 const bcrypt = require('bcryptjs');
 const jwt = require('jsonwebtoken');
-const { getPool } = require('../db');
+const { findByUsername } = require('../repositories/usuarios');
 
 async function login(req, res) {
   const { nombre_usuario: username, password } = req.body;
@@ -8,24 +8,13 @@ async function login(req, res) {
   if (!username || !password) {
     return res.status(400).json({ error: 'El usuario y la contraseña son obligatorios.' });
   }
-
   if (!process.env.JWT_SECRET) {
     return res.status(500).json({ error: 'Falta configurar JWT_SECRET en el archivo .env.' });
   }
 
   try {
-    const pool = await getPool();
-    const result = await pool
-      .request()
-      .input('nombre_usuario', username)
-      .query(`
-        SELECT id_usuario, nombre_usuario, password_hash, rol, estado
-        FROM USUARIO
-        WHERE nombre_usuario = @nombre_usuario
-      `);
-
-    const user = result.recordset[0];
-    if (!user || user.estado !== 'ACTIVO') {
+    const user = await findByUsername(username);
+    if (!user || !user.estaActivo()) {
       return res.status(401).json({ error: 'Usuario o contraseña incorrectos.' });
     }
 
@@ -34,11 +23,10 @@ async function login(req, res) {
       return res.status(401).json({ error: 'Usuario o contraseña incorrectos.' });
     }
 
-    const payload = {
+    const token = jwt.sign({
       id_usuario: user.id_usuario,
       rol: user.rol,
-    };
-    const token = jwt.sign(payload, process.env.JWT_SECRET, { expiresIn: '1h' });
+    }, process.env.JWT_SECRET, { expiresIn: '1h' });
 
     return res.json({
       token,

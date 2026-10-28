@@ -8,6 +8,8 @@ app.use(express.json());
 
 app.use('/health', require('./routes/health'));
 app.use('/auth', require('./routes/auth'));
+app.use('/categorias', require('./routes/categorias'));
+app.use('/productos', require('./routes/productos'));
 
 const port = process.env.PORT || 4000;
 app.listen(port, () => console.log(`API en http://localhost:${port}`));

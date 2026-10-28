@@ -1,22 +1,38 @@
 require('dotenv').config();
 const bcrypt = require('bcryptjs');
 const { getPool, sql } = require('../db');
+const Empleado = require('../models/Empleado');
+const Administrador = require('../models/Administrador');
 
 const users = [
-  { username: 'empleado_prueba', password: 'Empleado123', role: 'EMPLEADO' },
-  { username: 'admin_prueba', password: 'Admin123', role: 'ADMINISTRADOR' },
+  {
+    user: new Empleado({
+      nombre_usuario: 'empleado_prueba',
+      password_hash: '',
+      estado: 'ACTIVO',
+    }),
+    password: 'Empleado123',
+  },
+  {
+    user: new Administrador({
+      nombre_usuario: 'admin_prueba',
+      password_hash: '',
+      estado: 'ACTIVO',
+    }),
+    password: 'Admin123',
+  },
 ];
 
 async function seedUsers() {
   const pool = await getPool();
 
-  for (const user of users) {
-    const passwordHash = await bcrypt.hash(user.password, 10);
+  for (const { user, password } of users) {
+    const passwordHash = await bcrypt.hash(password, 10);
     await pool
       .request()
-      .input('nombre_usuario', sql.NVarChar(50), user.username)
+      .input('nombre_usuario', sql.NVarChar(50), user.nombre_usuario)
       .input('password_hash', sql.NVarChar(255), passwordHash)
-      .input('rol', sql.VarChar(20), user.role)
+      .input('rol', sql.VarChar(20), user.rol)
       .query(`
         IF EXISTS (
           SELECT 1 FROM USUARIO WHERE nombre_usuario = @nombre_usuario

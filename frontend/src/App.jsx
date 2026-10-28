@@ -69,6 +69,51 @@ function Login() {
   )
 }
 
+function PublicCatalog() {
+  const [products, setProducts] = useState([])
+  const [error, setError] = useState('')
+  const [loading, setLoading] = useState(true)
+
+  useEffect(() => {
+    async function loadProducts() {
+      try {
+        const response = await fetch(`${apiUrl}/productos/disponibles`)
+        const data = await response.json()
+        if (!response.ok) throw new Error(data.error || 'No se pudo cargar el catálogo.')
+        setProducts(data)
+      } catch (requestError) {
+        setError(requestError.message)
+      } finally {
+        setLoading(false)
+      }
+    }
+
+    loadProducts()
+  }, [])
+
+  return (
+    <main>
+      <h1>Catálogo público</h1>
+      <p>Productos disponibles</p>
+      {error && <p>{error}</p>}
+      {loading ? <p>Cargando...</p> : products.length === 0 ? <p>No hay productos disponibles.</p> : (
+        <ul>
+          {products.map((product) => <li key={product.id_producto}>
+            <h2>{product.nombre}</h2>
+            <p>Tipo: {product.tipo_producto}</p>
+            <p>Categoría: {product.categoria}</p>
+            {product.descripcion && <p>{product.descripcion}</p>}
+            {product.imagen_url && <img src={product.imagen_url} alt={product.nombre} />}
+            <p>Precio de venta: {product.precio_venta}</p>
+            <p>Disponibles: {product.cantidad_disponible}</p>
+          </li>)}
+        </ul>
+      )}
+      <p><a href="/login">Acceso del personal</a></p>
+    </main>
+  )
+}
+
 const emptyProduct = {
   id_categoria: '',
   tipo_producto: 'VIDEOJUEGO',
@@ -301,10 +346,12 @@ function App() {
   return (
     <BrowserRouter>
       <Routes>
+        <Route path="/" element={<PublicCatalog />} />
+        <Route path="/catalogo" element={<PublicCatalog />} />
         <Route path="/login" element={<Login />} />
         <Route path="/menu" element={<ProtectedRoute><Menu /></ProtectedRoute>} />
         <Route path="/inventario" element={<ProtectedRoute employeeOnly><Inventory /></ProtectedRoute>} />
-        <Route path="*" element={<Navigate to={getToken() ? '/menu' : '/login'} replace />} />
+        <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
     </BrowserRouter>
   )

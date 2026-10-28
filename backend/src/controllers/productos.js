@@ -46,6 +46,15 @@ async function listProducts(req, res) {
   }
 }
 
+async function listAvailableProducts(req, res) {
+  try {
+    return res.json(await productRepository.findAvailable());
+  } catch (error) {
+    console.error('Error al listar productos disponibles:', error);
+    return res.status(500).json({ error: 'No se pudieron consultar los productos disponibles.' });
+  }
+}
+
 async function createProduct(req, res) {
   const product = productFromBody(req.body);
   const validationError = validateProduct(product, req.body);
@@ -93,6 +102,7 @@ async function deleteProduct(req, res) {
 
 module.exports = {
   listProducts,
+  listAvailableProducts,
   createProduct,
   updateProduct,
   deleteProduct,

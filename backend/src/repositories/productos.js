@@ -21,6 +21,16 @@ async function findAll() {
   return result.recordset.map(toProducto);
 }
 
+async function findAvailable() {
+  const pool = await getPool();
+  const result = await pool.request().query(`
+    ${selectProducts}
+    WHERE p.cantidad_disponible > 0
+    ORDER BY p.nombre
+  `);
+  return result.recordset.map(toProducto);
+}
+
 async function findById(id, pool = null) {
   const activePool = pool || await getPool();
   const result = await activePool.request()
@@ -97,4 +107,13 @@ async function remove(id) {
   return Boolean(result.rowsAffected[0]);
 }
 
-module.exports = { findAll, findById, create, update, hasHistory, remove, toProducto };
+module.exports = {
+  findAll,
+  findAvailable,
+  findById,
+  create,
+  update,
+  hasHistory,
+  remove,
+  toProducto,
+};

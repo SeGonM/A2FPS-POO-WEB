@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
+import ClientManager from './components/ClientManager'
 import Inventory from './components/Inventory'
 import Login from './components/Login'
 import Menu from './components/Menu'
@@ -46,6 +47,7 @@ function App() {
         <Route path="/login" element={<Login />} />
         <Route path="/menu" element={<ProtectedRoute><Menu /></ProtectedRoute>} />
         <Route path="/inventario" element={<ProtectedRoute employeeOnly><Inventory /></ProtectedRoute>} />
+        <Route path="/clientes" element={<ProtectedRoute employeeOnly><ClientManager /></ProtectedRoute>} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
     </BrowserRouter>

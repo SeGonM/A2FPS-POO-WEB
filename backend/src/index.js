@@ -9,6 +9,7 @@ app.use(express.json());
 app.use('/health', require('./routes/health'));
 app.use('/auth', require('./routes/auth'));
 app.use('/categorias', require('./routes/categorias'));
+app.use('/clientes', require('./routes/clientes'));
 app.use('/productos', require('./routes/productos'));
 app.use('/ventas', require('./routes/ventas'));
 

@@ -1,0 +1,28 @@
+import { useNavigate } from 'react-router-dom'
+import { clearSession, getUser } from '../auth'
+
+function Menu() {
+  const navigate = useNavigate()
+  const user = getUser()
+
+  function handleLogout() {
+    clearSession()
+    navigate('/login', { replace: true })
+  }
+
+  return (
+    <main>
+      <h1>Menú principal</h1>
+      <p>Usuario: {user?.nombre_usuario}</p>
+      <p>Rol: {user?.rol}</p>
+      {user?.rol === 'EMPLEADO' && <section>
+        <h2>Opciones de empleado</h2>
+        <ul><li><button type="button" onClick={() => navigate('/inventario')}>Catálogo e inventario</button></li><li>Clientes</li><li>Alquileres y devoluciones</li><li>Ventas de mostrador</li></ul>
+      </section>}
+      {user?.rol === 'ADMINISTRADOR' && <section><h2>Opciones de administrador</h2><ul><li>Proveedores</li><li>Estadísticas</li><li>Gráficos de proveedores</li></ul></section>}
+      <button type="button" onClick={handleLogout}>Cerrar sesión</button>
+    </main>
+  )
+}
+
+export default Menu

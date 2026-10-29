@@ -6,7 +6,7 @@ const config = {
   database: process.env.DB_NAME,
   user: process.env.DB_USER,
   password: process.env.DB_PASSWORD,
-  options: { trustServerCertificate: true }, // certificado local autofirmado
+  options: { trustServerCertificate: true },
 };
 
 let pool;

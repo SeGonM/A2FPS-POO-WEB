@@ -13,6 +13,7 @@ app.use('/clientes', require('./routes/clientes'));
 app.use('/productos', require('./routes/productos'));
 app.use('/ventas', require('./routes/ventas'));
 app.use('/alquileres', require('./routes/alquileres'));
+app.use('/multas', require('./routes/multas'));
 
 const port = process.env.PORT || 4000;
 app.listen(port, () => console.log(`API en http://localhost:${port}`));

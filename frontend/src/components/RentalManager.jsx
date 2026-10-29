@@ -16,6 +16,9 @@ function RentalManager() {
   const [rentals, setRentals] = useState([])
   const [form, setForm] = useState(emptyRental)
   const [returnDates, setReturnDates] = useState({})
+  const [pendingFine, setPendingFine] = useState(null)
+  const [fineReason, setFineReason] = useState('')
+  const [fineError, setFineError] = useState('')
   const [error, setError] = useState('')
   const [loading, setLoading] = useState(true)
 
@@ -78,9 +81,35 @@ function RentalManager() {
         return next
       })
       setProducts(await requestApi('/productos/disponibles'))
-      window.alert(`Devolución registrada. Días de retraso: ${returned.dias_retraso}`)
+      if (returned.dias_retraso > 0) {
+        setPendingFine(returned)
+        setFineReason('')
+        setFineError('')
+      } else {
+        window.alert('Devolución registrada sin días de retraso.')
+      }
     } catch (requestError) {
       setError(requestError.message)
+    }
+  }
+
+  async function saveFine(event) {
+    event.preventDefault()
+    setFineError('')
+    try {
+      await requestApi('/multas', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          id_alquiler: pendingFine.id_alquiler,
+          motivo: fineReason,
+          estado: 'PENDIENTE',
+        }),
+      })
+      window.alert('Multa registrada correctamente.')
+      setPendingFine(null)
+    } catch (requestError) {
+      setFineError(requestError.message)
     }
   }
 
@@ -89,6 +118,16 @@ function RentalManager() {
       <p><button type="button" onClick={() => navigate('/menu')}>Volver al menú</button></p>
       <h1>Alquileres y devoluciones</h1>
       {error && <p>{error}</p>}
+      {pendingFine && <section>
+        <h2>Registrar multa por retraso</h2>
+        <p>Días de retraso: {pendingFine.dias_retraso}</p>
+        {fineError && <p>{fineError}</p>}
+        <form onSubmit={saveFine}>
+          <p><label>Motivo <input value={fineReason} onChange={(event) => setFineReason(event.target.value)} /></label></p>
+          <button type="submit">Registrar multa</button>
+          <button type="button" onClick={() => setPendingFine(null)}>Omitir por ahora</button>
+        </form>
+      </section>}
       <form onSubmit={saveRental}>
         <h2>Registrar alquiler</h2>
         <p><label>Cliente <select name="id_cliente" value={form.id_cliente} onChange={updateField} required>

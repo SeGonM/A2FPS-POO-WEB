@@ -1,5 +1,6 @@
 const Alquiler = require('../models/Alquiler');
 const alquilerRepository = require('../repositories/alquileres');
+const { isInteger, isPositiveInteger } = require('../utils/validation');
 
 function rentalFromBody(body, userId) {
   return new Alquiler({
@@ -15,7 +16,7 @@ function rentalFromBody(body, userId) {
 async function createRental(req, res) {
   const rental = rentalFromBody(req.body, req.user.id_usuario);
   const validationError = rental.validarFechas();
-  if (!Number.isInteger(rental.id_cliente) || !Number.isInteger(rental.id_producto)) {
+  if (!isInteger(rental.id_cliente) || !isInteger(rental.id_producto)) {
     return res.status(400).json({ error: 'El cliente y el producto son obligatorios.' });
   }
   if (validationError) return res.status(400).json({ error: validationError });
@@ -52,7 +53,7 @@ async function listActiveRentals(req, res) {
 
 async function createReturn(req, res) {
   const idAlquiler = Number(req.params.id);
-  if (!Number.isInteger(idAlquiler)) {
+  if (!isInteger(idAlquiler)) {
     return res.status(400).json({ error: 'El alquiler indicado no es válido.' });
   }
   const returnData = {

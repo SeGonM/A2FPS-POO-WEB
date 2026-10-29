@@ -1,11 +1,11 @@
 const Cliente = require('../models/Cliente');
 const ventaRepository = require('../repositories/ventas');
+const { isPositiveInteger, isNonEmptyArray } = require('../utils/validation');
 
 function validateCounterSaleBody(body) {
-  if (!Number.isInteger(Number(body.id_cliente)) ||
-      !Number.isInteger(Number(body.id_producto)) ||
-      !Number.isInteger(Number(body.cantidad)) ||
-      Number(body.cantidad) <= 0) {
+  if (!isPositiveInteger(body.id_cliente) ||
+      !isPositiveInteger(body.id_producto) ||
+      !isPositiveInteger(body.cantidad)) {
     return 'El cliente, el producto y la cantidad entera mayor que cero son obligatorios.';
   }
 
@@ -16,7 +16,7 @@ function validateRequestBody(body) {
   const cliente = body.cliente;
   const lineas = body.lineas;
 
-  if (!cliente || !Array.isArray(lineas) || lineas.length === 0) {
+  if (!cliente || !isNonEmptyArray(lineas)) {
     return 'Los datos del cliente y al menos una línea son obligatorios.';
   }
 
@@ -24,9 +24,7 @@ function validateRequestBody(body) {
   if (clientValidationError) return clientValidationError;
 
   for (const linea of lineas) {
-    if (!Number.isInteger(Number(linea.id_producto)) ||
-        !Number.isInteger(Number(linea.cantidad)) ||
-        Number(linea.cantidad) <= 0) {
+    if (!isPositiveInteger(linea.id_producto) || !isPositiveInteger(linea.cantidad)) {
       return 'Cada línea debe tener un producto y una cantidad entera mayor que cero.';
     }
   }

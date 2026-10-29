@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import { requestApi } from '../api'
 
 const emptyProduct = {
@@ -18,11 +18,6 @@ function ProductForm({ product, categories, onSaved, onCancel }) {
   const [form, setForm] = useState(product || emptyProduct)
   const [error, setError] = useState('')
   const [isSubmitting, setIsSubmitting] = useState(false)
-
-  useEffect(() => {
-    setForm(product || emptyProduct)
-    setError('')
-  }, [product])
 
   function updateField(event) {
     const { name, value } = event.target

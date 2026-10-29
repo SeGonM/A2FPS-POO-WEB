@@ -1,5 +1,6 @@
 const Multa = require('../models/Multa');
 const multaRepository = require('../repositories/multas');
+const { isInteger } = require('../utils/validation');
 
 async function createFine(req, res) {
   const idAlquiler = Number(req.body.id_alquiler);
@@ -9,7 +10,7 @@ async function createFine(req, res) {
     motivo: req.body.motivo,
     estado: req.body.estado || 'PENDIENTE',
   });
-  if (!Number.isInteger(idAlquiler)) {
+  if (!isInteger(idAlquiler)) {
     return res.status(400).json({ error: 'El alquiler indicado no es válido.' });
   }
   const validationError = fine.validar();

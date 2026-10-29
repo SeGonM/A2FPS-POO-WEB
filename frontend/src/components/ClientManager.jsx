@@ -27,7 +27,13 @@ function ClientManager() {
     }
   }
 
-  useEffect(() => { loadClients() }, [])
+  useEffect(() => {
+    async function loadInitialClients() {
+      await loadClients()
+    }
+
+    loadInitialClients()
+  }, [])
 
   function updateField(event) {
     setForm({ ...form, [event.target.name]: event.target.value })

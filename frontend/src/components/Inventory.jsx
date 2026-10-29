@@ -27,7 +27,13 @@ function Inventory() {
     }
   }
 
-  useEffect(() => { loadInventory() }, [])
+  useEffect(() => {
+    async function loadInitialInventory() {
+      await loadInventory()
+    }
+
+    loadInitialInventory()
+  }, [])
 
   async function deleteProduct(product) {
     if (!window.confirm(`¿Eliminar el producto "${product.nombre}"?`)) return
@@ -56,7 +62,13 @@ function Inventory() {
       <h1>Catálogo e inventario</h1>
       {error && <p>{error}</p>}
       <CategoryManager categories={categories} onChanged={setCategories} />
-      <ProductForm product={editingProduct} categories={categories} onSaved={handleSaved} onCancel={() => setEditingProduct(null)} />
+      <ProductForm
+        key={editingProduct?.id_producto ?? 'new'}
+        product={editingProduct}
+        categories={categories}
+        onSaved={handleSaved}
+        onCancel={() => setEditingProduct(null)}
+      />
       <h2>Productos</h2>
       {loading ? <p>Cargando...</p> : <table>
         <thead><tr><th>Nombre</th><th>Tipo</th><th>Categoría</th><th>Venta</th><th>Alquiler</th><th>Disponibles</th><th>Acciones</th></tr></thead>

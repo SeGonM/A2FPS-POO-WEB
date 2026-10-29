@@ -32,7 +32,13 @@ function SaleManager() {
     }
   }
 
-  useEffect(() => { loadData() }, [])
+  useEffect(() => {
+    async function loadInitialData() {
+      await loadData()
+    }
+
+    loadInitialData()
+  }, [])
 
   function updateField(event) {
     setForm({ ...form, [event.target.name]: event.target.value })

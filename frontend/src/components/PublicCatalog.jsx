@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { apiUrl } from '../api'
+import { requestApi } from '../api'
 
 function PublicCatalog({ onAddToCart, cartCount }) {
   const [products, setProducts] = useState([])
@@ -10,10 +10,7 @@ function PublicCatalog({ onAddToCart, cartCount }) {
   useEffect(() => {
     async function loadProducts() {
       try {
-        const response = await fetch(`${apiUrl}/productos/disponibles`)
-        const data = await response.json()
-        if (!response.ok) throw new Error(data.error || 'No se pudo cargar el catálogo.')
-        setProducts(data)
+        setProducts(await requestApi('/productos/disponibles'))
       } catch (requestError) {
         setError(requestError.message)
       } finally {

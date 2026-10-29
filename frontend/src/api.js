@@ -17,5 +17,3 @@ export async function requestApi(path, options = {}) {
   }
   return data
 }
-
-export { apiUrl }

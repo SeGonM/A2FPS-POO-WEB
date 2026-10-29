@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { apiUrl } from '../api'
+import { requestApi } from '../api'
 import { saveSession } from '../auth'
 
 function Login() {
@@ -16,14 +16,11 @@ function Login() {
     setIsSubmitting(true)
 
     try {
-      const response = await fetch(`${apiUrl}/auth/login`, {
+      const data = await requestApi('/auth/login', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ nombre_usuario: username, password }),
       })
-      const data = await response.json()
-
-      if (!response.ok) throw new Error(data.error || 'No se pudo iniciar sesión.')
       saveSession(data)
       navigate('/menu', { replace: true })
     } catch (requestError) {

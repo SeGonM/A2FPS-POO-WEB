@@ -17,7 +17,7 @@ function Menu() {
       <p>Rol: {user?.rol}</p>
       {user?.rol === 'EMPLEADO' && <section>
         <h2>Opciones de empleado</h2>
-        <ul><li><button type="button" onClick={() => navigate('/inventario')}>Catálogo e inventario</button></li><li><button type="button" onClick={() => navigate('/clientes')}>Clientes</button></li><li>Alquileres y devoluciones</li><li>Ventas de mostrador</li></ul>
+        <ul><li><button type="button" onClick={() => navigate('/inventario')}>Catálogo e inventario</button></li><li><button type="button" onClick={() => navigate('/clientes')}>Clientes</button></li><li><button type="button" onClick={() => navigate('/alquileres')}>Alquileres y devoluciones</button></li><li>Ventas de mostrador</li></ul>
       </section>}
       {user?.rol === 'ADMINISTRADOR' && <section><h2>Opciones de administrador</h2><ul><li>Proveedores</li><li>Estadísticas</li><li>Gráficos de proveedores</li></ul></section>}
       <button type="button" onClick={handleLogout}>Cerrar sesión</button>

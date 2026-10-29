@@ -6,6 +6,7 @@ import Login from './components/Login'
 import Menu from './components/Menu'
 import ProductCatalog from './components/PublicCatalog'
 import ProtectedRoute from './components/ProtectedRoute'
+import RentalManager from './components/RentalManager'
 import ShoppingCart from './components/ShoppingCart'
 
 function App() {
@@ -48,6 +49,7 @@ function App() {
         <Route path="/menu" element={<ProtectedRoute><Menu /></ProtectedRoute>} />
         <Route path="/inventario" element={<ProtectedRoute employeeOnly><Inventory /></ProtectedRoute>} />
         <Route path="/clientes" element={<ProtectedRoute employeeOnly><ClientManager /></ProtectedRoute>} />
+        <Route path="/alquileres" element={<ProtectedRoute employeeOnly><RentalManager /></ProtectedRoute>} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
     </BrowserRouter>

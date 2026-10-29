@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { apiUrl } from '../api'
 
-function PublicCatalog() {
+function PublicCatalog({ onAddToCart, cartCount }) {
   const [products, setProducts] = useState([])
   const [error, setError] = useState('')
   const [loading, setLoading] = useState(true)
@@ -27,6 +27,7 @@ function PublicCatalog() {
   return (
     <main>
       <h1>Catálogo público</h1>
+      <p><Link to="/carrito">Carrito ({cartCount})</Link></p>
       <p>Productos disponibles</p>
       {error && <p>{error}</p>}
       {loading ? <p>Cargando...</p> : products.length === 0 ? <p>No hay productos disponibles.</p> : (
@@ -39,6 +40,9 @@ function PublicCatalog() {
             {product.imagen_url && <img src={product.imagen_url} alt={product.nombre} />}
             <p>Precio de venta: {product.precio_venta}</p>
             <p>Disponibles: {product.cantidad_disponible}</p>
+            <button type="button" onClick={() => onAddToCart(product)}>
+              Añadir al carrito
+            </button>
           </li>)}
         </ul>
       )}

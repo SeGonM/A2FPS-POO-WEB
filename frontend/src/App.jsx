@@ -1,16 +1,48 @@
+import { useState } from 'react'
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
 import Inventory from './components/Inventory'
 import Login from './components/Login'
 import Menu from './components/Menu'
 import ProductCatalog from './components/PublicCatalog'
 import ProtectedRoute from './components/ProtectedRoute'
+import ShoppingCart from './components/ShoppingCart'
 
 function App() {
+  const [cart, setCart] = useState([])
+
+  function addToCart(product) {
+    setCart((currentCart) => {
+      const existingItem = currentCart.find((item) => item.id_producto === product.id_producto)
+      if (existingItem) {
+        return currentCart.map((item) => item.id_producto === product.id_producto
+          ? { ...item, cantidad: Math.min(item.cantidad + 1, product.cantidad_disponible) }
+          : item)
+      }
+      return [...currentCart, { ...product, cantidad: 1 }]
+    })
+  }
+
   return (
     <BrowserRouter>
       <Routes>
-        <Route path="/" element={<ProductCatalog />} />
-        <Route path="/catalogo" element={<ProductCatalog />} />
+        <Route
+          path="/"
+          element={<ProductCatalog onAddToCart={addToCart} cartCount={cart.length} />}
+        />
+        <Route
+          path="/catalogo"
+          element={<ProductCatalog onAddToCart={addToCart} cartCount={cart.length} />}
+        />
+        <Route
+          path="/carrito"
+          element={(
+            <ShoppingCart
+              cart={cart}
+              onChange={setCart}
+              onPurchase={() => setCart([])}
+            />
+          )}
+        />
         <Route path="/login" element={<Login />} />
         <Route path="/menu" element={<ProtectedRoute><Menu /></ProtectedRoute>} />
         <Route path="/inventario" element={<ProtectedRoute employeeOnly><Inventory /></ProtectedRoute>} />

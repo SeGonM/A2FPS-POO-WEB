@@ -19,7 +19,7 @@ function Menu() {
         <h2>Opciones de empleado</h2>
         <ul><li><button type="button" onClick={() => navigate('/inventario')}>Catálogo e inventario</button></li><li><button type="button" onClick={() => navigate('/clientes')}>Clientes</button></li><li><button type="button" onClick={() => navigate('/alquileres')}>Alquileres y devoluciones</button></li><li><button type="button" onClick={() => navigate('/multas')}>Multas</button></li><li><button type="button" onClick={() => navigate('/ventas')}>Ventas de mostrador</button></li></ul>
       </section>}
-      {user?.rol === 'ADMINISTRADOR' && <section><h2>Opciones de administrador</h2><ul><li>Proveedores</li><li>Estadísticas</li><li>Gráficos de proveedores</li></ul></section>}
+      {user?.rol === 'ADMINISTRADOR' && <section><h2>Opciones de administrador</h2><ul><li><button type="button" onClick={() => navigate('/proveedores')}>Proveedores</button></li><li><button type="button" onClick={() => navigate('/suministros')}>Registrar suministros</button></li><li>Estadísticas</li><li>Gráficos de proveedores</li></ul></section>}
       <button type="button" onClick={handleLogout}>Cerrar sesión</button>
     </main>
   )

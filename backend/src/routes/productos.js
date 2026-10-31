@@ -9,8 +9,8 @@ const {
 const { verifyToken, requireRole } = require('../middleware/auth');
 
 router.get('/disponibles', listAvailableProducts);
+router.get('/', verifyToken, requireRole('EMPLEADO', 'ADMINISTRADOR'), listProducts);
 router.use(verifyToken, requireRole('EMPLEADO'));
-router.get('/', listProducts);
 router.post('/', createProduct);
 router.put('/:id', updateProduct);
 router.delete('/:id', deleteProduct);

@@ -8,7 +8,7 @@ async function createFine(req, res) {
     id_alquiler: idAlquiler,
     dias_retraso: 1,
     motivo: req.body.motivo,
-    estado: req.body.estado || 'PENDIENTE',
+    estado: 'PENDIENTE',
   });
   if (!isInteger(idAlquiler)) {
     return res.status(400).json({ error: 'El alquiler indicado no es válido.' });
@@ -22,7 +22,7 @@ async function createFine(req, res) {
     return res.status(201).json(await multaRepository.createFine({
       id_alquiler: idAlquiler,
       motivo: req.body.motivo,
-      estado: req.body.estado || 'PENDIENTE',
+      estado: 'PENDIENTE',
     }));
   } catch (error) {
     if (error.number === 2627 || error.number === 2601 ||
@@ -40,6 +40,23 @@ async function createFine(req, res) {
   }
 }
 
+async function markFineAsPaid(req, res) {
+  const idMulta = Number(req.params.id);
+  if (!isInteger(idMulta)) {
+    return res.status(400).json({ error: 'La multa indicada no es válida.' });
+  }
+
+  try {
+    return res.json(await multaRepository.markAsPaid(idMulta));
+  } catch (error) {
+    if (error.message === 'La multa no existe.') {
+      return res.status(404).json({ error: error.message });
+    }
+    console.error('Error al marcar multa como pagada:', error);
+    return res.status(500).json({ error: 'No se pudo marcar la multa como pagada.' });
+  }
+}
+
 async function listFines(req, res) {
   try {
     return res.json(await multaRepository.findAll());
@@ -49,4 +66,4 @@ async function listFines(req, res) {
   }
 }
 
-module.exports = { createFine, listFines };
+module.exports = { createFine, listFines, markFineAsPaid };

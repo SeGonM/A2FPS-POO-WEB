@@ -35,8 +35,8 @@ class Multa {
         typeof this.motivo !== 'string') {
       return 'El motivo de la multa no es válido.';
     }
-    if (typeof this.estado !== 'string' || !this.estado.trim()) {
-      return 'El estado de la multa es obligatorio.';
+    if (!['PENDIENTE', 'PAGADA'].includes(this.estado)) {
+      return 'El estado de la multa debe ser PENDIENTE o PAGADA.';
     }
     return null;
   }

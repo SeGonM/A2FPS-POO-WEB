@@ -88,4 +88,23 @@ async function findAll() {
   return result.recordset.map(toFine);
 }
 
-module.exports = { createFine, findAll };
+async function markAsPaid(id_multa) {
+  const pool = await getPool();
+  const result = await pool.request()
+    .input('id_multa', sql.Int, id_multa)
+    .query(`
+      UPDATE MULTA
+      SET estado = 'PAGADA'
+      OUTPUT INSERTED.id_multa, INSERTED.id_alquiler, INSERTED.dias_retraso,
+        INSERTED.valor, INSERTED.motivo, INSERTED.estado
+      WHERE id_multa = @id_multa
+    `);
+
+  if (!result.recordset.length) {
+    throw new Error('La multa no existe.');
+  }
+
+  return toFine(result.recordset[0]);
+}
+
+module.exports = { createFine, findAll, markAsPaid };

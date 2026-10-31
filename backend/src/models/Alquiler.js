@@ -42,6 +42,9 @@ class Alquiler {
   }
 
   validar() {
+    if (!['ACTIVO', 'DEVUELTO'].includes(this.estado)) {
+      return 'El estado del alquiler debe ser ACTIVO o DEVUELTO.';
+    }
     if (!this.id_cliente || !this.id_producto || !this.id_usuario) {
       return 'El cliente, el producto y el usuario son obligatorios.';
     }

@@ -14,16 +14,22 @@ class ProveedorProducto {
   }
 
   validar() {
-    if (!Number.isInteger(this.id_proveedor) || this.id_proveedor <= 0 ||
-        !Number.isInteger(this.id_producto) || this.id_producto <= 0) {
-      return 'El proveedor y el producto son obligatorios.';
+    if (
+      !Number.isInteger(this.id_proveedor) ||
+      this.id_proveedor <= 0 ||
+      !Number.isInteger(this.id_producto) ||
+      this.id_producto <= 0
+    ) {
+      return "El proveedor y el producto son obligatorios.";
     }
-    if (!Number.isInteger(this.cantidad_suministrada) ||
-        this.cantidad_suministrada <= 0) {
-      return 'La cantidad suministrada debe ser un entero mayor que cero.';
+    if (
+      !Number.isInteger(this.cantidad_suministrada) ||
+      this.cantidad_suministrada <= 0
+    ) {
+      return "La cantidad suministrada debe ser un entero mayor que cero gva.";
     }
     if (!this.fecha_suministro) {
-      return 'La fecha de suministro es obligatoria.';
+      return "La fecha de suministro se necesita canson.";
     }
     return null;
   }

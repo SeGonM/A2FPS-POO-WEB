@@ -21,6 +21,22 @@ function FineManager() {
     loadFines()
   }, [])
 
+  async function markAsPaid(fine) {
+    setError('')
+    try {
+      const updatedFine = await requestApi(`/multas/${fine.id_multa}/pagar`, {
+        method: 'PATCH',
+      })
+      setFines((current) => current.map((item) => (
+        item.id_multa === updatedFine.id_multa
+          ? { ...item, ...updatedFine }
+          : item
+      )))
+    } catch (requestError) {
+      setError(requestError.message)
+    }
+  }
+
   return (
     <main>
       <p><button type="button" onClick={() => navigate('/menu')}>Volver al menú</button></p>
@@ -28,7 +44,7 @@ function FineManager() {
       {error && <p>{error}</p>}
       {loading ? <p>Cargando...</p> : fines.length === 0 ? <p>No hay multas registradas.</p> : (
         <table>
-          <thead><tr><th>Alquiler</th><th>Cliente</th><th>Producto</th><th>Días de retraso</th><th>Valor</th><th>Motivo</th><th>Estado</th></tr></thead>
+          <thead><tr><th>Alquiler</th><th>Cliente</th><th>Producto</th><th>Días de retraso</th><th>Valor</th><th>Motivo</th><th>Estado</th><th>Acción</th></tr></thead>
           <tbody>{fines.map((fine) => (
             <tr key={fine.id_multa}>
               <td>{fine.id_alquiler}</td>
@@ -38,6 +54,9 @@ function FineManager() {
               <td>{fine.valor}</td>
               <td>{fine.motivo || 'Sin motivo'}</td>
               <td>{fine.estado}</td>
+              <td>{fine.estado === 'PENDIENTE' && (
+                <button type="button" onClick={() => markAsPaid(fine)}>Marcar como pagada</button>
+              )}</td>
             </tr>
           ))}</tbody>
         </table>

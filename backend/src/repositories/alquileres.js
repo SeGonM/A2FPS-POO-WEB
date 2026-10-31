@@ -176,7 +176,7 @@ async function createReturn({ id_alquiler, id_usuario, fecha_real }) {
 
     await transaction.request()
       .input('id_alquiler', sql.Int, id_alquiler)
-      .query(`UPDATE ALQUILER SET estado = 'CERRADO' WHERE id_alquiler = @id_alquiler`);
+      .query(`UPDATE ALQUILER SET estado = 'DEVUELTO' WHERE id_alquiler = @id_alquiler`);
 
     await transaction.commit();
     return new Devolucion({

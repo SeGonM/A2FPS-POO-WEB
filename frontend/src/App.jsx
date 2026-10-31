@@ -10,8 +10,10 @@ import ProtectedRoute from './components/ProtectedRoute'
 import RentalManager from './components/RentalManager'
 import SaleManager from './components/SaleManager'
 import ShoppingCart from './components/ShoppingCart'
+import StatisticsDashboard from './components/StatisticsDashboard'
 import SupplierManager from './components/SupplierManager'
 import SupplyManager from './components/SupplyManager'
+import SupplierCharts from './components/SupplierCharts'
 
 function App() {
   const [cart, setCart] = useState([])
@@ -58,6 +60,8 @@ function App() {
         <Route path="/ventas" element={<ProtectedRoute employeeOnly><SaleManager /></ProtectedRoute>} />
         <Route path="/proveedores" element={<ProtectedRoute adminOnly><SupplierManager /></ProtectedRoute>} />
         <Route path="/suministros" element={<ProtectedRoute adminOnly><SupplyManager /></ProtectedRoute>} />
+        <Route path="/estadisticas" element={<ProtectedRoute adminOnly><StatisticsDashboard /></ProtectedRoute>} />
+        <Route path="/graficos-proveedores" element={<ProtectedRoute adminOnly><SupplierCharts /></ProtectedRoute>} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
     </BrowserRouter>

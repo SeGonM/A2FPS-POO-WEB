@@ -1,10 +1,14 @@
 require('dotenv').config();
 const express = require('express');
 const cors = require('cors');
+const path = require('path');
+const { ensureResourcesDirectory } = require('./utils/imageUpload');
 
 const app = express();
+ensureResourcesDirectory();
 app.use(cors({ origin: 'http://localhost:5173' }));
 app.use(express.json());
+app.use('/resources', express.static(path.resolve(__dirname, '../resources')));
 
 app.use('/health', require('./routes/health'));
 app.use('/auth', require('./routes/auth'));

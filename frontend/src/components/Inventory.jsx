@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { requestApi } from '../api'
+import { requestApi, buildImageUrl } from '../api'
 import CategoryManager from './CategoryManager'
 import ProductForm from './ProductForm'
 
@@ -71,8 +71,11 @@ function Inventory() {
       />
       <h2>Productos</h2>
       {loading ? <p>Cargando...</p> : <table>
-        <thead><tr><th>Nombre</th><th>Tipo</th><th>Categoría</th><th>Venta</th><th>Alquiler</th><th>Disponibles</th><th>Acciones</th></tr></thead>
+        <thead><tr><th>Imagen</th><th>Nombre</th><th>Tipo</th><th>Categoría</th><th>Venta</th><th>Alquiler</th><th>Disponibles</th><th>Acciones</th></tr></thead>
         <tbody>{products.map((product) => <tr key={product.id_producto}>
+          <td>{product.imagen_url
+            ? <img src={buildImageUrl(product.imagen_url)} alt={product.nombre} width="120" height="90" />
+            : <span>Sin imagen</span>}</td>
           <td>{product.nombre}</td><td>{product.tipo_producto}</td><td>{product.categoria}</td>
           <td>{product.precio_venta}</td><td>{product.precio_alquiler}</td><td>{product.cantidad_disponible}</td>
           <td><button type="button" onClick={() => setEditingProduct(product)}>Editar</button> <button type="button" onClick={() => deleteProduct(product)}>Eliminar</button></td>

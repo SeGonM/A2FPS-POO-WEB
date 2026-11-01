@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { requestApi } from '../api'
+import { requestApi, buildImageUrl } from '../api'
 
 function PublicCatalog({ onAddToCart, cartCount }) {
   const [products, setProducts] = useState([])
@@ -34,7 +34,9 @@ function PublicCatalog({ onAddToCart, cartCount }) {
             <p>Tipo: {product.tipo_producto}</p>
             <p>Categoría: {product.categoria}</p>
             {product.descripcion && <p>{product.descripcion}</p>}
-            {product.imagen_url && <img src={product.imagen_url} alt={product.nombre} />}
+            {product.imagen_url
+              ? <img src={buildImageUrl(product.imagen_url)} alt={product.nombre} width="120" height="90" />
+              : <p>Sin imagen</p>}
             <p>Precio de venta: {product.precio_venta}</p>
             <p>Disponibles: {product.cantidad_disponible}</p>
             <button type="button" onClick={() => onAddToCart(product)}>

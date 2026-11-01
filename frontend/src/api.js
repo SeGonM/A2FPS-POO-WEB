@@ -1,6 +1,12 @@
 import { authHeaders } from "./auth";
 
-const apiUrl = import.meta.env.VITE_API_URL;
+export const apiUrl = import.meta.env.VITE_API_URL;
+
+export function buildImageUrl(imagePath) {
+  if (!imagePath) return '';
+  if (/^(https?:|blob:|data:)/.test(imagePath)) return imagePath;
+  return new URL(imagePath, `${apiUrl}/`).toString();
+}
 
 export async function requestApi(path, options = {}) {
   const response = await fetch(`${apiUrl}${path}`, {

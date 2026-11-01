@@ -53,7 +53,7 @@ function addInputs(request, producto) {
       sql.NVarChar(500),
       producto.descripcion?.trim() || null,
     )
-    .input("imagen_url", sql.NVarChar(255), producto.imagen_url?.trim() || null)
+    .input("imagen_url", sql.NVarChar(255), producto.imagen_url || null)
     .input("plataforma", sql.NVarChar(50), producto.plataforma?.trim() || null)
     .input("precio_venta", sql.Decimal(10, 2), Number(producto.precio_venta))
     .input(

@@ -1,6 +1,7 @@
 const Videojuego = require('../models/Videojuego');
 const Consola = require('../models/Consola');
 const productRepository = require('../repositories/productos');
+const { removeStoredImage } = require('../utils/imageUpload');
 
 const PRODUCT_TYPES = ['VIDEOJUEGO', 'CONSOLA'];
 const PRODUCT_STATES = ['DISPONIBLE', 'ALQUILADO', 'RESERVADO'];
@@ -12,7 +13,7 @@ function productFromBody(body) {
     tipo_producto: body.tipo_producto,
     nombre: body.nombre,
     descripcion: body.descripcion,
-    imagen_url: body.imagen_url,
+    imagen_url: null,
     plataforma: body.plataforma,
     precio_venta: Number(body.precio_venta),
     precio_alquiler: Number(body.precio_alquiler),
@@ -57,12 +58,17 @@ async function listAvailableProducts(req, res) {
 
 async function createProduct(req, res) {
   const product = productFromBody(req.body);
+  product.imagen_url = req.file ? `resources/${req.file.filename}` : null;
   const validationError = validateProduct(product, req.body);
-  if (validationError) return res.status(400).json({ error: validationError });
+  if (validationError) {
+    if (req.file) removeStoredImage(product.imagen_url);
+    return res.status(400).json({ error: validationError });
+  }
 
   try {
     return res.status(201).json(await productRepository.create(product));
   } catch (error) {
+    if (req.file) removeStoredImage(product.imagen_url);
     if (error.number === 547) return res.status(400).json({ error: 'La categoría indicada no existe.' });
     console.error('Error al crear producto:', error);
     return res.status(500).json({ error: 'No se pudo crear el producto.' });
@@ -71,14 +77,30 @@ async function createProduct(req, res) {
 
 async function updateProduct(req, res) {
   const product = productFromBody(req.body);
+  const newImageUrl = req.file ? `resources/${req.file.filename}` : null;
+  let updateCompleted = false;
   const validationError = validateProduct(product, req.body);
-  if (validationError) return res.status(400).json({ error: validationError });
+  if (validationError) {
+    if (newImageUrl) removeStoredImage(newImageUrl);
+    return res.status(400).json({ error: validationError });
+  }
 
   try {
+    const existingProduct = await productRepository.findById(req.params.id);
+    if (!existingProduct) {
+      if (newImageUrl) removeStoredImage(newImageUrl);
+      return res.status(404).json({ error: 'El producto no existe.' });
+    }
+
+    product.imagen_url = newImageUrl || existingProduct.imagen_url;
     const updated = await productRepository.update(req.params.id, product);
-    if (!updated) return res.status(404).json({ error: 'El producto no existe.' });
+    updateCompleted = true;
+    if (newImageUrl && existingProduct.imagen_url) {
+      removeStoredImage(existingProduct.imagen_url);
+    }
     return res.json(updated);
   } catch (error) {
+    if (newImageUrl && !updateCompleted) removeStoredImage(newImageUrl);
     if (error.number === 547) return res.status(400).json({ error: 'La categoría indicada no existe.' });
     console.error('Error al actualizar producto:', error);
     return res.status(500).json({ error: 'No se pudo actualizar el producto.' });
@@ -87,12 +109,17 @@ async function updateProduct(req, res) {
 
 async function deleteProduct(req, res) {
   try {
+    const product = await productRepository.findById(req.params.id);
+    if (!product) {
+      return res.status(404).json({ error: 'El producto no existe.' });
+    }
     if (await productRepository.hasHistory(req.params.id)) {
       return res.status(409).json({ error: 'No se puede eliminar un producto con historial.' });
     }
     if (!await productRepository.remove(req.params.id)) {
       return res.status(404).json({ error: 'El producto no existe.' });
     }
+    if (product.imagen_url) removeStoredImage(product.imagen_url);
     return res.status(204).send();
   } catch (error) {
     console.error('Error al eliminar producto:', error);

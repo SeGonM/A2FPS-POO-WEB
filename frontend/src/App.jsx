@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
 import ClientHeader from './components/ClientHeader'
+import ClientSidebar from './components/ClientSidebar'
 import ClientManager from './components/ClientManager'
 import FineManager from './components/FineManager'
 import Home from './components/Home'
@@ -8,6 +9,7 @@ import Inventory from './components/Inventory'
 import Login from './components/Login'
 import Menu from './components/Menu'
 import ProductCatalog from './components/PublicCatalog'
+import ProductBrowser from './components/ProductBrowser'
 import ProtectedRoute from './components/ProtectedRoute'
 import RentalManager from './components/RentalManager'
 import SaleManager from './components/SaleManager'
@@ -21,7 +23,8 @@ function ClientPage({ children, cartCount }) {
   return (
     <>
       <ClientHeader cartCount={cartCount} />
-      <div className="pt-16">
+      <ClientSidebar />
+      <div className="ml-56 min-h-screen pt-16">
         {children}
       </div>
     </>
@@ -55,6 +58,22 @@ function App() {
           element={(
             <ClientPage cartCount={cart.length}>
               <ProductCatalog onAddToCart={addToCart} cartCount={cart.length} />
+            </ClientPage>
+          )}
+        />
+        <Route
+          path="/juegos"
+          element={(
+            <ClientPage cartCount={cart.length}>
+              <ProductBrowser type="VIDEOJUEGO" onAddToCart={addToCart} />
+            </ClientPage>
+          )}
+        />
+        <Route
+          path="/consolas"
+          element={(
+            <ClientPage cartCount={cart.length}>
+              <ProductBrowser type="CONSOLA" onAddToCart={addToCart} />
             </ClientPage>
           )}
         />

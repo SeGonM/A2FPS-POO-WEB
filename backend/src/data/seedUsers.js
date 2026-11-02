@@ -1,25 +1,33 @@
-require('dotenv').config();
-const bcrypt = require('bcryptjs');
-const { getPool, sql } = require('../db');
-const Empleado = require('../models/Empleado');
-const Administrador = require('../models/Administrador');
+require("dotenv").config();
+const bcrypt = require("bcryptjs");
+const { getPool, sql } = require("../db");
+const Empleado = require("../models/Empleado");
+const Administrador = require("../models/Administrador");
 
 const users = [
   {
     user: new Empleado({
-      nombre_usuario: 'empleado_prueba',
-      password_hash: '',
-      estado: 'ACTIVO',
+      nombre_usuario: "SneiderC",
+      password_hash: "",
+      estado: "ACTIVO",
     }),
-    password: 'Empleado123',
+    password: "sneider123",
   },
   {
     user: new Administrador({
-      nombre_usuario: 'admin_prueba',
-      password_hash: '',
-      estado: 'ACTIVO',
+      nombre_usuario: "Diana",
+      password_hash: "",
+      estado: "ACTIVO",
     }),
-    password: 'Admin123',
+    password: "dianita123",
+  },
+  {
+    user: new Administrador({
+      nombre_usuario: "SeGonM",
+      password_hash: "",
+      estado: "Activo",
+    }),
+    password: "samuel123",
   },
 ];
 
@@ -30,10 +38,9 @@ async function seedUsers() {
     const passwordHash = await bcrypt.hash(password, 10);
     await pool
       .request()
-      .input('nombre_usuario', sql.NVarChar(50), user.nombre_usuario)
-      .input('password_hash', sql.NVarChar(255), passwordHash)
-      .input('rol', sql.VarChar(20), user.rol)
-      .query(`
+      .input("nombre_usuario", sql.NVarChar(50), user.nombre_usuario)
+      .input("password_hash", sql.NVarChar(255), passwordHash)
+      .input("rol", sql.VarChar(20), user.rol).query(`
         IF EXISTS (
           SELECT 1 FROM USUARIO WHERE nombre_usuario = @nombre_usuario
         )
@@ -50,11 +57,10 @@ async function seedUsers() {
       `);
   }
 
-  console.log('Usuarios de prueba creados o actualizados.');
+  console.log("Usuarios de prueba creados o actualizados.");
 }
 
-seedUsers()
-  .catch((error) => {
-    console.error('No se pudieron crear los usuarios de prueba:', error);
-    process.exitCode = 1;
-  });
+seedUsers().catch((error) => {
+  console.error("No se pudieron crear los usuarios de prueba:", error);
+  process.exitCode = 1;
+});

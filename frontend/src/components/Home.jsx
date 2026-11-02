@@ -1,5 +1,6 @@
 import { ChevronDown } from 'lucide-react'
 import useReveal from '../hooks/useReveal'
+import TrendingProducts from './TrendingProducts'
 
 function RevealItem({ children, delay = 0, className = '' }) {
   const [elementRef, isVisible] = useReveal()
@@ -56,7 +57,9 @@ function Home() {
           <ChevronDown size={28} strokeWidth={1.5} />
         </a>
       </section>
-      <div id="tendencias" aria-hidden="true" />
+      <div id="tendencias" className="scroll-mt-16">
+        <TrendingProducts />
+      </div>
     </main>
   )
 }

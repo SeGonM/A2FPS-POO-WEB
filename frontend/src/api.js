@@ -1,15 +1,21 @@
 import { authHeaders } from "./auth";
 
-export const apiUrl = import.meta.env.VITE_API_URL;
+const configuredApiUrl = import.meta.env.VITE_API_URL || 'http://localhost:4000';
+export const apiUrl = configuredApiUrl.replace(/\/+$/, '');
+
+export function buildApiUrl(path) {
+  const normalizedPath = String(path).replace(/^\/+/, '');
+  return new URL(normalizedPath, `${apiUrl}/`).toString();
+}
 
 export function buildImageUrl(imagePath) {
   if (!imagePath) return '';
   if (/^(https?:|blob:|data:)/.test(imagePath)) return imagePath;
-  return new URL(imagePath, `${apiUrl}/`).toString();
+  return buildApiUrl(imagePath);
 }
 
 export async function requestApi(path, options = {}) {
-  const response = await fetch(`${apiUrl}${path}`, {
+  const response = await fetch(buildApiUrl(path), {
     ...options,
     headers: {
       ...authHeaders(),

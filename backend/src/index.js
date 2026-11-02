@@ -6,7 +6,9 @@ const { ensureResourcesDirectory } = require('./utils/imageUpload');
 
 const app = express();
 ensureResourcesDirectory();
-app.use(cors({ origin: 'http://localhost:5173' }));
+app.use(cors({
+  origin: ['http://localhost:5173', 'http://localhost:5174'],
+}));
 app.use(express.json());
 app.use('/resources', express.static(path.resolve(__dirname, '../resources')));
 

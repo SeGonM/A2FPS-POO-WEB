@@ -21,7 +21,9 @@ function ClientPage({ children, cartCount }) {
   return (
     <>
       <ClientHeader cartCount={cartCount} />
-      {children}
+      <div className="pt-16">
+        {children}
+      </div>
     </>
   )
 }

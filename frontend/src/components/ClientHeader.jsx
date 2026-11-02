@@ -3,8 +3,8 @@ import { Link } from 'react-router-dom'
 
 function ClientHeader({ cartCount }) {
   return (
-    <header className="fixed inset-x-0 top-0 z-50 px-6 py-6 sm:px-10">
-      <div className="mx-auto flex max-w-7xl items-center justify-between">
+    <header className="fixed inset-x-0 top-0 z-50 h-16 bg-background/95 px-6 py-3 backdrop-blur-sm sm:px-10">
+      <div className="mx-auto flex h-full max-w-7xl items-center justify-between">
         <Link
           to="/"
           className="text-xl font-semibold tracking-[-0.04em] text-foreground transition-colors hover:text-accent-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"

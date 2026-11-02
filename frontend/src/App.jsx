@@ -1,7 +1,9 @@
 import { useState } from 'react'
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
+import ClientHeader from './components/ClientHeader'
 import ClientManager from './components/ClientManager'
 import FineManager from './components/FineManager'
+import Home from './components/Home'
 import Inventory from './components/Inventory'
 import Login from './components/Login'
 import Menu from './components/Menu'
@@ -14,6 +16,15 @@ import StatisticsDashboard from './components/StatisticsDashboard'
 import SupplierManager from './components/SupplierManager'
 import SupplyManager from './components/SupplyManager'
 import SupplierCharts from './components/SupplierCharts'
+
+function ClientPage({ children, cartCount }) {
+  return (
+    <>
+      <ClientHeader cartCount={cartCount} />
+      {children}
+    </>
+  )
+}
 
 function App() {
   const [cart, setCart] = useState([])
@@ -35,20 +46,26 @@ function App() {
       <Routes>
         <Route
           path="/"
-          element={<ProductCatalog onAddToCart={addToCart} cartCount={cart.length} />}
+          element={<ClientPage cartCount={cart.length}><Home /></ClientPage>}
         />
         <Route
           path="/catalogo"
-          element={<ProductCatalog onAddToCart={addToCart} cartCount={cart.length} />}
+          element={(
+            <ClientPage cartCount={cart.length}>
+              <ProductCatalog onAddToCart={addToCart} cartCount={cart.length} />
+            </ClientPage>
+          )}
         />
         <Route
           path="/carrito"
           element={(
-            <ShoppingCart
-              cart={cart}
-              onChange={setCart}
-              onPurchase={() => setCart([])}
-            />
+            <ClientPage cartCount={cart.length}>
+              <ShoppingCart
+                cart={cart}
+                onChange={setCart}
+                onPurchase={() => setCart([])}
+              />
+            </ClientPage>
           )}
         />
         <Route path="/login" element={<Login />} />

@@ -24,14 +24,49 @@ async function findAll() {
   return result.recordset.map(toProducto);
 }
 
-async function findAvailable() {
+async function findAvailable(filters = {}) {
   const pool = await getPool();
-  const result = await pool.request().query(`
+  const request = pool.request();
+  const conditions = ["p.cantidad_disponible > 0"];
+
+  if (filters.tipo_producto) {
+    conditions.push("p.tipo_producto = @tipo_producto");
+    request.input("tipo_producto", sql.VarChar(20), filters.tipo_producto);
+  }
+  if (filters.id_categoria !== undefined) {
+    conditions.push("p.id_categoria = @id_categoria");
+    request.input("id_categoria", sql.Int, filters.id_categoria);
+  }
+  if (filters.busqueda) {
+    conditions.push("p.nombre LIKE @busqueda");
+    request.input("busqueda", sql.NVarChar(100), `%${filters.busqueda}%`);
+  }
+
+  const result = await request.query(`
     ${selectProducts}
-    WHERE p.cantidad_disponible > 0
+    WHERE ${conditions.join(" AND ")}
     ORDER BY p.nombre
   `);
   return result.recordset.map(toProducto);
+}
+
+async function findTrends(limit = 6) {
+  const pool = await getPool();
+  const result = await pool
+    .request()
+    .input("limite", sql.Int, limit)
+    .query(`
+      SELECT TOP (@limite)
+        p.nombre,
+        p.imagen_url AS imagen,
+        p.precio_venta AS precio,
+        SUM(v.cantidad) AS cantidad_vendida
+      FROM VENTA v
+      INNER JOIN PRODUCTO p ON p.id_producto = v.id_producto
+      GROUP BY p.nombre, p.imagen_url, p.precio_venta
+      ORDER BY SUM(v.cantidad) DESC, p.nombre ASC
+    `);
+  return result.recordset;
 }
 
 async function findById(id, pool = null) {
@@ -123,6 +158,7 @@ async function remove(id) {
 module.exports = {
   findAll,
   findAvailable,
+  findTrends,
   findById,
   create,
   update,

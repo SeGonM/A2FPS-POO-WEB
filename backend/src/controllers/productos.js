@@ -6,6 +6,40 @@ const { removeStoredImage } = require('../utils/imageUpload');
 const PRODUCT_TYPES = ['VIDEOJUEGO', 'CONSOLA'];
 const PRODUCT_STATES = ['DISPONIBLE', 'ALQUILADO', 'RESERVADO'];
 
+function getAvailableFilters(query) {
+  const filters = {};
+
+  if (query.tipo !== undefined) {
+    if (!PRODUCT_TYPES.includes(query.tipo)) {
+      return { error: 'El tipo de producto no es válido.' };
+    }
+    filters.tipo_producto = query.tipo;
+  }
+
+  if (query.categoria !== undefined) {
+    const categoryId = Number(query.categoria);
+    if (!Number.isInteger(categoryId) || categoryId <= 0) {
+      return { error: 'La categoría no es válida.' };
+    }
+    filters.id_categoria = categoryId;
+  }
+
+  if (query.busqueda !== undefined) {
+    filters.busqueda = query.busqueda.trim();
+  }
+
+  return { filters };
+}
+
+function getTrendLimit(value) {
+  if (value === undefined) return 6;
+
+  const limit = Number(value);
+  return Number.isInteger(limit) && limit > 0
+    ? limit
+    : null;
+}
+
 function productFromBody(body) {
   const ProductClass = body.tipo_producto === 'VIDEOJUEGO' ? Videojuego : Consola;
   const product = new ProductClass({
@@ -48,11 +82,28 @@ async function listProducts(req, res) {
 }
 
 async function listAvailableProducts(req, res) {
+  const { filters, error } = getAvailableFilters(req.query);
+  if (error) return res.status(400).json({ error });
+
   try {
-    return res.json(await productRepository.findAvailable());
+    return res.json(await productRepository.findAvailable(filters));
   } catch (error) {
     console.error('Error al listar productos disponibles:', error);
     return res.status(500).json({ error: 'No se pudieron consultar los productos disponibles.' });
+  }
+}
+
+async function listTrendingProducts(req, res) {
+  const limit = getTrendLimit(req.query.limite);
+  if (limit === null) {
+    return res.status(400).json({ error: 'El límite debe ser un entero positivo.' });
+  }
+
+  try {
+    return res.json(await productRepository.findTrends(limit));
+  } catch (error) {
+    console.error('Error al listar tendencias de productos:', error);
+    return res.status(500).json({ error: 'No se pudieron consultar las tendencias de productos.' });
   }
 }
 
@@ -130,6 +181,7 @@ async function deleteProduct(req, res) {
 module.exports = {
   listProducts,
   listAvailableProducts,
+  listTrendingProducts,
   createProduct,
   updateProduct,
   deleteProduct,

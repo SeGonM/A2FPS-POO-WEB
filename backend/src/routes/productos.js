@@ -2,6 +2,7 @@ const router = require('express').Router();
 const {
   listProducts,
   listAvailableProducts,
+  listTrendingProducts,
   createProduct,
   updateProduct,
   deleteProduct,
@@ -10,6 +11,7 @@ const { verifyToken, requireRole } = require('../middleware/auth');
 const { handleImageUpload } = require('../utils/imageUpload');
 
 router.get('/disponibles', listAvailableProducts);
+router.get('/tendencias', listTrendingProducts);
 router.get('/', verifyToken, requireRole('EMPLEADO', 'ADMINISTRADOR'), listProducts);
 router.use(verifyToken, requireRole('EMPLEADO'));
 router.post('/', handleImageUpload, createProduct);

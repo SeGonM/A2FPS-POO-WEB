@@ -110,7 +110,7 @@ La vista de cliente (D0–D4) ya está cerrada y verificada. A partir de aquí, 
 
 Sin imágenes de referencia nuevas por ahora: se usa la misma dirección visual ya definida (paleta oscura, morado como acento, Tailwind + shadcn/ui + lucide-react), sin una imagen de maquetación específica para estas pantallas. Si más adelante aparecen referencias, se agregan aquí con el mismo formato usado en la vista de cliente.
 
-El sidebar de personal es distinto al de cliente: los ítems de menú dependen del rol (el administrador ve más secciones que el empleado — en particular Proveedores y el Panel de administrador son exclusivos de administrador). El patrón general para las pantallas CRUD (clientes, inventario, categorías, proveedores) es: tabla con las filas existentes, botón para abrir un formulario de alta (modal o pantalla aparte, a decidir en D7 y reutilizar después), edición desde la fila, confirmación antes de eliminar. Las pantallas de proceso (alquileres/devoluciones, multas, ventas de mostrador) siguen el flujo ya construido en las fases funcionales correspondientes, solo con el nuevo diseño.
+El sidebar de personal es distinto al de cliente: los ítems de menú dependen del rol, y los roles no son jerárquicos (el administrador no ve "todo lo del empleado más algo extra"). Según la sección 7 de `DOCUMENTACION_PROYECTO_A2FPS.md`, Empleado gestiona Clientes, Inventario, Categorías, Alquileres, Multas y Ventas de mostrador; Administrador gestiona Proveedores y el Panel de administrador (estadísticas) — son dos conjuntos de pantallas separados, sin superposición. El patrón general para las pantallas CRUD (clientes, inventario, categorías, proveedores) es: tabla con las filas existentes, botón para abrir un formulario de alta (modal o pantalla aparte, a decidir en D7 y reutilizar después), edición desde la fila, confirmación antes de eliminar. Las pantallas de proceso (alquileres/devoluciones, multas, ventas de mostrador) siguen el flujo ya construido en las fases funcionales correspondientes, solo con el nuevo diseño.
 
 ---
 
@@ -141,33 +141,21 @@ Criterio de aceptación: al iniciar sesión como empleado se ve un menú distint
 
 ---
 
-## Fase D7. Inventario (productos)
+## Fase D7. Inventario y categorías
 
-Objetivo: pantalla de gestión de productos para el empleado.
+Objetivo: pantalla de gestión de productos para el empleado, incluyendo la gestión de categorías tal como ya está integrada en esa misma pantalla (sin pantalla ni ruta aparte para categorías).
 
 Incluye:
 - Tabla con los productos existentes (nombre, tipo, categoría, precio, stock).
-- Formulario de alta y edición (campos según RN05: plataforma obligatoria solo para videojuegos, precios y cantidades no negativos).
-- Confirmación antes de eliminar, respetando la restricción existente (no se puede eliminar un producto con historial — RN19).
+- Formulario de alta y edición de productos (campos según RN05: plataforma obligatoria solo para videojuegos, precios y cantidades no negativos).
+- Confirmación antes de eliminar un producto, respetando la restricción existente (no se puede eliminar un producto con historial — RN19).
+- Rediseño de la gestión de categorías (el modal, tab o sección donde ya vive hoy dentro de Inventario): tabla de categorías existentes (nombre, descripción), alta, edición y confirmación antes de eliminar.
 
-Criterio de aceptación: el empleado puede crear, ver, editar y borrar productos desde la pantalla rediseñada, con el mismo comportamiento ya probado en la Fase 2 funcional.
-
----
-
-## Fase D8. Categorías
-
-Objetivo: pantalla de gestión de categorías para el empleado.
-
-Incluye:
-- Tabla con las categorías existentes (nombre, descripción).
-- Formulario de alta y edición.
-- Confirmación antes de eliminar.
-
-Criterio de aceptación: el empleado puede crear, ver, editar y borrar categorías desde la pantalla rediseñada.
+Criterio de aceptación: el empleado puede crear, ver, editar y borrar productos y categorías desde la pantalla rediseñada, con el mismo comportamiento ya probado en la Fase 2 funcional.
 
 ---
 
-## Fase D9. Clientes
+## Fase D8. Clientes
 
 Objetivo: pantalla de gestión de clientes para el empleado.
 
@@ -179,7 +167,7 @@ Criterio de aceptación: el empleado puede registrar y editar un cliente desde l
 
 ---
 
-## Fase D10. Alquileres y devoluciones
+## Fase D9. Alquileres y devoluciones
 
 Objetivo: pantalla de gestión de alquileres para el empleado.
 
@@ -192,19 +180,19 @@ Criterio de aceptación: el empleado puede crear un alquiler, verlo como activo 
 
 ---
 
-## Fase D11. Multas
+## Fase D10. Multas
 
 Objetivo: pantalla de consulta y registro de multas.
 
 Incluye:
-- Al cerrar una devolución con retraso (desde D10), ofrecer el registro de la multa con el valor ya calculado.
+- Al cerrar una devolución con retraso (desde D9), ofrecer el registro de la multa con el valor ya calculado.
 - Pantalla de consulta de multas (lista con cliente, motivo, valor, estado).
 
 Criterio de aceptación: una devolución con retraso permite registrar la multa correspondiente desde la interfaz; la lista de multas se ve clara y es consultable.
 
 ---
 
-## Fase D12. Ventas de mostrador
+## Fase D11. Ventas de mostrador
 
 Objetivo: pantalla para que el empleado registre una venta presencial.
 
@@ -215,7 +203,7 @@ Criterio de aceptación: el empleado puede registrar una venta de mostrador desd
 
 ---
 
-## Fase D13. Proveedores y suministros (administrador)
+## Fase D12. Proveedores y suministros (administrador)
 
 Objetivo: pantallas exclusivas de administrador para gestionar proveedores y registrar suministros.
 
@@ -227,7 +215,7 @@ Criterio de aceptación: el administrador puede registrar un proveedor y un sumi
 
 ---
 
-## Fase D14. Panel de administrador
+## Fase D13. Panel de administrador
 
 Objetivo: dashboard de resumen ejecutivo, no una pantalla densa de tablas.
 
@@ -240,7 +228,7 @@ Criterio de aceptación: el administrador ve el panel con datos reales de la bas
 
 ---
 
-## Fase D15. Pulido final (vista de personal y revisión general)
+## Fase D14. Pulido final (vista de personal y revisión general)
 
 Objetivo: cerrar detalles sueltos antes de dar el proyecto por terminado visualmente.
 
@@ -256,4 +244,4 @@ Criterio de aceptación: revisión visual completa de principio a fin, cliente y
 
 ## Cómo usar esto con Claude Code
 
-Una fase a la vez, revisando el resultado antes de pasar a la siguiente, con commit en git al cerrar cada una. Al inicio de cada sesión nueva, recuerda a Claude Code que la funcionalidad ya está completa (incluida la Fase 12) y que esta fase es solo de diseño. La vista de cliente (D0 a D4) ya está cerrada; ahora sigue la vista de personal (D5 a D15: login, layout, y una pantalla por fase).
+Una fase a la vez, revisando el resultado antes de pasar a la siguiente, con commit en git al cerrar cada una. Al inicio de cada sesión nueva, recuerda a Claude Code que la funcionalidad ya está completa (incluida la Fase 12) y que esta fase es solo de diseño. La vista de cliente (D0 a D4) ya está cerrada; ahora sigue la vista de personal (D5 a D14: login, layout, y una pantalla por fase).

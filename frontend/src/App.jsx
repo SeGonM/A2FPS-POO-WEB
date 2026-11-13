@@ -14,6 +14,7 @@ import ProtectedRoute from './components/ProtectedRoute'
 import RentalManager from './components/RentalManager'
 import SaleManager from './components/SaleManager'
 import ShoppingCart from './components/ShoppingCart'
+import StaffLayout from './components/StaffLayout'
 import StatisticsDashboard from './components/StatisticsDashboard'
 import SupplierManager from './components/SupplierManager'
 import SupplyManager from './components/SupplyManager'
@@ -30,6 +31,14 @@ function ClientPage({ children, cartCount }) {
         {children}
       </div>
     </>
+  )
+}
+
+function StaffPage({ children, employeeOnly = false, adminOnly = false }) {
+  return (
+    <ProtectedRoute employeeOnly={employeeOnly} adminOnly={adminOnly}>
+      <StaffLayout>{children}</StaffLayout>
+    </ProtectedRoute>
   )
 }
 
@@ -93,16 +102,16 @@ function App() {
             )}
           />
           <Route path="/login" element={<Login />} />
-          <Route path="/menu" element={<ProtectedRoute><Menu /></ProtectedRoute>} />
-          <Route path="/inventario" element={<ProtectedRoute employeeOnly><Inventory /></ProtectedRoute>} />
-          <Route path="/clientes" element={<ProtectedRoute employeeOnly><ClientManager /></ProtectedRoute>} />
-          <Route path="/alquileres" element={<ProtectedRoute employeeOnly><RentalManager /></ProtectedRoute>} />
-          <Route path="/multas" element={<ProtectedRoute employeeOnly><FineManager /></ProtectedRoute>} />
-          <Route path="/ventas" element={<ProtectedRoute employeeOnly><SaleManager /></ProtectedRoute>} />
-          <Route path="/proveedores" element={<ProtectedRoute adminOnly><SupplierManager /></ProtectedRoute>} />
-          <Route path="/suministros" element={<ProtectedRoute adminOnly><SupplyManager /></ProtectedRoute>} />
-          <Route path="/estadisticas" element={<ProtectedRoute adminOnly><StatisticsDashboard /></ProtectedRoute>} />
-          <Route path="/graficos-proveedores" element={<ProtectedRoute adminOnly><SupplierCharts /></ProtectedRoute>} />
+          <Route path="/menu" element={<StaffPage><Menu /></StaffPage>} />
+          <Route path="/inventario" element={<StaffPage employeeOnly><Inventory /></StaffPage>} />
+          <Route path="/clientes" element={<StaffPage employeeOnly><ClientManager /></StaffPage>} />
+          <Route path="/alquileres" element={<StaffPage employeeOnly><RentalManager /></StaffPage>} />
+          <Route path="/multas" element={<StaffPage employeeOnly><FineManager /></StaffPage>} />
+          <Route path="/ventas" element={<StaffPage employeeOnly><SaleManager /></StaffPage>} />
+          <Route path="/proveedores" element={<StaffPage adminOnly><SupplierManager /></StaffPage>} />
+          <Route path="/suministros" element={<StaffPage adminOnly><SupplyManager /></StaffPage>} />
+          <Route path="/estadisticas" element={<StaffPage adminOnly><StatisticsDashboard /></StaffPage>} />
+          <Route path="/graficos-proveedores" element={<StaffPage adminOnly><SupplierCharts /></StaffPage>} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
         <Toaster />

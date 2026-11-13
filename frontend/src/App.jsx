@@ -18,6 +18,8 @@ import StatisticsDashboard from './components/StatisticsDashboard'
 import SupplierManager from './components/SupplierManager'
 import SupplyManager from './components/SupplyManager'
 import SupplierCharts from './components/SupplierCharts'
+import { ToastProvider } from './components/ui/toast'
+import Toaster from './components/ui/toaster'
 
 function ClientPage({ children, cartCount }) {
   return (
@@ -47,62 +49,65 @@ function App() {
   }
 
   return (
-    <BrowserRouter>
-      <Routes>
-        <Route
-          path="/"
-          element={<ClientPage cartCount={cart.length}><Home /></ClientPage>}
-        />
-        <Route
-          path="/catalogo"
-          element={(
-            <ClientPage cartCount={cart.length}>
-              <ProductCatalog onAddToCart={addToCart} cartCount={cart.length} />
-            </ClientPage>
-          )}
-        />
-        <Route
-          path="/juegos"
-          element={(
-            <ClientPage cartCount={cart.length}>
-              <ProductBrowser type="VIDEOJUEGO" onAddToCart={addToCart} />
-            </ClientPage>
-          )}
-        />
-        <Route
-          path="/consolas"
-          element={(
-            <ClientPage cartCount={cart.length}>
-              <ProductBrowser type="CONSOLA" onAddToCart={addToCart} />
-            </ClientPage>
-          )}
-        />
-        <Route
-          path="/carrito"
-          element={(
-            <ClientPage cartCount={cart.length}>
-              <ShoppingCart
-                cart={cart}
-                onChange={setCart}
-                onPurchase={() => setCart([])}
-              />
-            </ClientPage>
-          )}
-        />
-        <Route path="/login" element={<Login />} />
-        <Route path="/menu" element={<ProtectedRoute><Menu /></ProtectedRoute>} />
-        <Route path="/inventario" element={<ProtectedRoute employeeOnly><Inventory /></ProtectedRoute>} />
-        <Route path="/clientes" element={<ProtectedRoute employeeOnly><ClientManager /></ProtectedRoute>} />
-        <Route path="/alquileres" element={<ProtectedRoute employeeOnly><RentalManager /></ProtectedRoute>} />
-        <Route path="/multas" element={<ProtectedRoute employeeOnly><FineManager /></ProtectedRoute>} />
-        <Route path="/ventas" element={<ProtectedRoute employeeOnly><SaleManager /></ProtectedRoute>} />
-        <Route path="/proveedores" element={<ProtectedRoute adminOnly><SupplierManager /></ProtectedRoute>} />
-        <Route path="/suministros" element={<ProtectedRoute adminOnly><SupplyManager /></ProtectedRoute>} />
-        <Route path="/estadisticas" element={<ProtectedRoute adminOnly><StatisticsDashboard /></ProtectedRoute>} />
-        <Route path="/graficos-proveedores" element={<ProtectedRoute adminOnly><SupplierCharts /></ProtectedRoute>} />
-        <Route path="*" element={<Navigate to="/" replace />} />
-      </Routes>
-    </BrowserRouter>
+    <ToastProvider>
+      <BrowserRouter>
+        <Routes>
+          <Route
+            path="/"
+            element={<ClientPage cartCount={cart.length}><Home /></ClientPage>}
+          />
+          <Route
+            path="/catalogo"
+            element={(
+              <ClientPage cartCount={cart.length}>
+                <ProductCatalog onAddToCart={addToCart} cartCount={cart.length} />
+              </ClientPage>
+            )}
+          />
+          <Route
+            path="/juegos"
+            element={(
+              <ClientPage cartCount={cart.length}>
+                <ProductBrowser type="VIDEOJUEGO" onAddToCart={addToCart} />
+              </ClientPage>
+            )}
+          />
+          <Route
+            path="/consolas"
+            element={(
+              <ClientPage cartCount={cart.length}>
+                <ProductBrowser type="CONSOLA" onAddToCart={addToCart} />
+              </ClientPage>
+            )}
+          />
+          <Route
+            path="/carrito"
+            element={(
+              <ClientPage cartCount={cart.length}>
+                <ShoppingCart
+                  cart={cart}
+                  onChange={setCart}
+                  onPurchase={() => setCart([])}
+                />
+              </ClientPage>
+            )}
+          />
+          <Route path="/login" element={<Login />} />
+          <Route path="/menu" element={<ProtectedRoute><Menu /></ProtectedRoute>} />
+          <Route path="/inventario" element={<ProtectedRoute employeeOnly><Inventory /></ProtectedRoute>} />
+          <Route path="/clientes" element={<ProtectedRoute employeeOnly><ClientManager /></ProtectedRoute>} />
+          <Route path="/alquileres" element={<ProtectedRoute employeeOnly><RentalManager /></ProtectedRoute>} />
+          <Route path="/multas" element={<ProtectedRoute employeeOnly><FineManager /></ProtectedRoute>} />
+          <Route path="/ventas" element={<ProtectedRoute employeeOnly><SaleManager /></ProtectedRoute>} />
+          <Route path="/proveedores" element={<ProtectedRoute adminOnly><SupplierManager /></ProtectedRoute>} />
+          <Route path="/suministros" element={<ProtectedRoute adminOnly><SupplyManager /></ProtectedRoute>} />
+          <Route path="/estadisticas" element={<ProtectedRoute adminOnly><StatisticsDashboard /></ProtectedRoute>} />
+          <Route path="/graficos-proveedores" element={<ProtectedRoute adminOnly><SupplierCharts /></ProtectedRoute>} />
+          <Route path="*" element={<Navigate to="/" replace />} />
+        </Routes>
+        <Toaster />
+      </BrowserRouter>
+    </ToastProvider>
   )
 }
 

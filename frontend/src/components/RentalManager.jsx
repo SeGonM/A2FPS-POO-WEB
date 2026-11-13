@@ -5,6 +5,7 @@ import {
   CalendarDays,
   CheckCircle2,
   Clock3,
+  CircleDollarSign,
   Gamepad2,
   RotateCcw,
   UserRound,
@@ -33,6 +34,14 @@ function getActiveDelayDays(date) {
   const [year, month, day] = String(date).slice(0, 10).split('-').map(Number)
   const expectedDate = new Date(year, month - 1, day)
   return Math.max(0, Math.floor((currentDate - expectedDate) / 86400000))
+}
+
+function formatCurrency(value) {
+  return new Intl.NumberFormat('es-CO', {
+    style: 'currency',
+    currency: 'COP',
+    minimumFractionDigits: 2,
+  }).format(Number(value) || 0)
 }
 
 function RentalManager() {
@@ -118,7 +127,15 @@ function RentalManager() {
       })
       setProducts(await requestApi('/productos/disponibles'))
       if (returned.dias_retraso > 0) {
-        setPendingFine(returned)
+        const valorCalculado = Math.round(
+          (Number(rental.precio_aplicado) * 0.1 * returned.dias_retraso + Number.EPSILON) * 100,
+        ) / 100
+        setPendingFine({
+          ...returned,
+          cliente: rental.cliente,
+          producto: rental.producto,
+          valor: valorCalculado,
+        })
         setFineReason('')
         setFineError('')
       } else {
@@ -184,33 +201,59 @@ function RentalManager() {
       )}
 
       {pendingFine && (
-        <section className="rounded-2xl border border-amber-300/30 bg-amber-300/10 p-5 sm:p-6">
-          <div className="flex items-start gap-3">
-            <AlertTriangle className="mt-1 shrink-0 text-amber-300" size={22} aria-hidden="true" />
-            <div className="min-w-0">
-              <p className="text-sm font-medium uppercase tracking-[0.16em] text-amber-200">Devolución con retraso</p>
-              <h2 className="mt-1 text-xl font-semibold text-foreground">Registrar multa del alquiler #{pendingFine.id_alquiler}</h2>
-              <p className="mt-2 text-amber-100">
-                El producto fue devuelto con <strong>{pendingFine.dias_retraso} días de retraso</strong>.
-              </p>
+        <section className="overflow-hidden rounded-2xl border border-amber-300/30 bg-surface shadow-xl shadow-black/10">
+          <div className="border-b border-amber-300/20 bg-amber-300/10 p-5 sm:p-6">
+            <div className="flex items-start gap-3">
+              <div className="rounded-xl bg-amber-300/15 p-2.5 text-amber-300">
+                <AlertTriangle size={22} aria-hidden="true" />
+              </div>
+              <div className="min-w-0">
+                <p className="text-xs font-semibold uppercase tracking-[0.18em] text-amber-200">Acción pendiente</p>
+                <h2 className="mt-1 text-xl font-semibold text-foreground">Registrar multa por devolución tardía</h2>
+                <p className="mt-2 text-sm text-amber-100">
+                  La devolución del alquiler #{pendingFine.id_alquiler} quedó cerrada con retraso.
+                </p>
+              </div>
             </div>
           </div>
-          {fineError && <p className="mt-4 text-sm text-red-200">{fineError}</p>}
-          <form onSubmit={saveFine} className="mt-5 flex flex-col gap-3 sm:flex-row sm:items-end">
-            <label className="flex-1 text-sm font-medium text-foreground">
-              Motivo
-              <input
-                value={fineReason}
-                onChange={(event) => setFineReason(event.target.value)}
-                className="mt-2 h-11 w-full rounded-lg border border-white/10 bg-background px-3 text-foreground outline-none transition-colors placeholder:text-muted focus:border-accent"
-                placeholder="Ej. Entrega fuera del plazo"
-              />
-            </label>
-            <div className="flex gap-2">
-              <Button type="submit">Registrar multa</Button>
-              <Button type="button" variant="outline" onClick={() => setPendingFine(null)}>Omitir</Button>
+          <div className="p-5 sm:p-6">
+            <div className="grid gap-3 sm:grid-cols-3">
+              <div className="rounded-xl border border-white/10 bg-background/50 p-4">
+                <p className="text-xs uppercase tracking-[0.12em] text-muted">Cliente</p>
+                <p className="mt-2 font-medium text-foreground">{pendingFine.cliente?.nombre || 'No disponible'}</p>
+              </div>
+              <div className="rounded-xl border border-white/10 bg-background/50 p-4">
+                <p className="text-xs uppercase tracking-[0.12em] text-muted">Retraso</p>
+                <p className="mt-2 font-medium text-amber-200">{pendingFine.dias_retraso} {pendingFine.dias_retraso === 1 ? 'día' : 'días'}</p>
+              </div>
+              <div className="rounded-xl border border-accent/30 bg-accent/10 p-4">
+                <p className="flex items-center gap-1.5 text-xs uppercase tracking-[0.12em] text-accent-hover">
+                  <CircleDollarSign size={14} aria-hidden="true" />
+                  Valor calculado
+                </p>
+                <p className="mt-2 text-xl font-semibold text-foreground">{formatCurrency(pendingFine.valor)}</p>
+              </div>
             </div>
-          </form>
+            <p className="mt-4 text-sm text-muted">
+              Producto: <span className="text-foreground">{pendingFine.producto?.nombre || 'No disponible'}</span>
+            </p>
+            {fineError && <p role="alert" className="mt-4 rounded-lg border border-red-400/30 bg-red-950/40 px-4 py-3 text-sm text-red-100">{fineError}</p>}
+            <form onSubmit={saveFine} className="mt-5 space-y-4">
+              <label className="block text-sm font-medium text-foreground">
+                Motivo
+                <input
+                  value={fineReason}
+                  onChange={(event) => setFineReason(event.target.value)}
+                  className="mt-2 h-11 w-full rounded-lg border border-white/10 bg-background px-3 text-foreground outline-none transition-colors placeholder:text-muted focus:border-accent"
+                  placeholder="Ej. Entrega fuera del plazo"
+                />
+              </label>
+              <div className="flex flex-wrap gap-2">
+                <Button type="submit">Registrar multa</Button>
+                <Button type="button" variant="outline" onClick={() => setPendingFine(null)}>Omitir</Button>
+              </div>
+            </form>
+          </div>
         </section>
       )}
 

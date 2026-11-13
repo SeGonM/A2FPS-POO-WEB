@@ -1,12 +1,38 @@
 import { useEffect, useState } from 'react'
+import {
+  AlertTriangle,
+  ArrowLeft,
+  CalendarDays,
+  CheckCircle2,
+  Clock3,
+  Gamepad2,
+  RotateCcw,
+  UserRound,
+} from 'lucide-react'
 import { useNavigate } from 'react-router-dom'
 import { requestApi } from '../api'
+import { Button } from './ui/button'
 
 const emptyRental = {
   id_cliente: '',
   id_producto: '',
   fecha_inicio: '',
   fecha_devolucion_prevista: '',
+}
+
+function formatDate(date) {
+  if (!date) return 'Sin fecha'
+  const [year, month, day] = String(date).slice(0, 10).split('-')
+  return year && month && day ? `${day}/${month}/${year}` : date
+}
+
+function getActiveDelayDays(date) {
+  if (!date) return 0
+  const today = new Date()
+  const currentDate = new Date(today.getFullYear(), today.getMonth(), today.getDate())
+  const [year, month, day] = String(date).slice(0, 10).split('-').map(Number)
+  const expectedDate = new Date(year, month - 1, day)
+  return Math.max(0, Math.floor((currentDate - expectedDate) / 86400000))
 }
 
 function RentalManager() {
@@ -20,6 +46,7 @@ function RentalManager() {
   const [fineReason, setFineReason] = useState('')
   const [fineError, setFineError] = useState('')
   const [error, setError] = useState('')
+  const [success, setSuccess] = useState('')
   const [loading, setLoading] = useState(true)
 
   async function loadData() {
@@ -54,6 +81,7 @@ function RentalManager() {
   async function saveRental(event) {
     event.preventDefault()
     setError('')
+    setSuccess('')
     try {
       const rental = await requestApi('/alquileres', {
         method: 'POST',
@@ -67,6 +95,7 @@ function RentalManager() {
       setRentals((current) => [...current, rental])
       setForm(emptyRental)
       setProducts(await requestApi('/productos/disponibles'))
+      setSuccess('Alquiler registrado correctamente.')
     } catch (requestError) {
       setError(requestError.message)
     }
@@ -74,6 +103,7 @@ function RentalManager() {
 
   async function saveReturn(rental) {
     setError('')
+    setSuccess('')
     try {
       const returned = await requestApi(`/alquileres/${rental.id_alquiler}/devoluciones`, {
         method: 'POST',
@@ -92,7 +122,7 @@ function RentalManager() {
         setFineReason('')
         setFineError('')
       } else {
-        window.alert('Devolución registrada sin días de retraso.')
+        setSuccess('Devolución registrada sin días de retraso.')
       }
     } catch (requestError) {
       setError(requestError.message)
@@ -112,64 +142,187 @@ function RentalManager() {
           estado: 'PENDIENTE',
         }),
       })
-      window.alert('Multa registrada correctamente.')
       setPendingFine(null)
+      setSuccess('Devolución y multa registradas correctamente.')
     } catch (requestError) {
       setFineError(requestError.message)
     }
   }
 
   return (
-    <main>
-      <p><button type="button" onClick={() => navigate('/menu')}>Volver al menú</button></p>
-      <h1>Alquileres y devoluciones</h1>
-      {error && <p>{error}</p>}
-      {pendingFine && <section>
-        <h2>Registrar multa por retraso</h2>
-        <p>Días de retraso: {pendingFine.dias_retraso}</p>
-        {fineError && <p>{fineError}</p>}
-        <form onSubmit={saveFine}>
-          <p><label>Motivo <input value={fineReason} onChange={(event) => setFineReason(event.target.value)} /></label></p>
-          <button type="submit">Registrar multa</button>
-          <button type="button" onClick={() => setPendingFine(null)}>Omitir por ahora</button>
-        </form>
-      </section>}
-      <form onSubmit={saveRental}>
-        <h2>Registrar alquiler</h2>
-        <p><label>Cliente <select name="id_cliente" value={form.id_cliente} onChange={updateField} required>
-          <option value="">Seleccione un cliente</option>
-          {clients.map((client) => <option key={client.id_cliente} value={client.id_cliente}>{client.nombre} - {client.documento}</option>)}
-        </select></label></p>
-        <p><label>Producto <select name="id_producto" value={form.id_producto} onChange={updateField} required>
-          <option value="">Seleccione un producto</option>
-          {products.map((product) => <option key={product.id_producto} value={product.id_producto}>{product.nombre} ({product.cantidad_disponible} disponibles)</option>)}
-        </select></label></p>
-        <p><label>Fecha de inicio <input type="date" name="fecha_inicio" value={form.fecha_inicio} onChange={updateField} required /></label></p>
-        <p><label>Devolución prevista <input type="date" name="fecha_devolucion_prevista" value={form.fecha_devolucion_prevista} onChange={updateField} required /></label></p>
-        <button type="submit">Registrar alquiler</button>
-      </form>
+    <main className="mx-auto max-w-7xl space-y-8">
+      <div className="flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <button
+            type="button"
+            onClick={() => navigate('/menu')}
+            className="mb-4 inline-flex items-center gap-2 text-sm text-muted transition-colors hover:text-foreground"
+          >
+            <ArrowLeft size={16} aria-hidden="true" />
+            Volver al menú
+          </button>
+          <p className="mb-2 text-sm font-medium uppercase tracking-[0.18em] text-accent">Operación diaria</p>
+          <h1 className="text-3xl font-semibold tracking-[-0.04em] text-foreground sm:text-4xl">Alquileres y devoluciones</h1>
+          <p className="mt-2 max-w-2xl text-muted">Registra nuevos alquileres y controla las devoluciones pendientes desde un mismo lugar.</p>
+        </div>
+        <div className="hidden rounded-2xl border border-white/10 bg-surface p-4 sm:block">
+          <CalendarDays className="text-accent" size={24} aria-hidden="true" />
+        </div>
+      </div>
 
-      <h2>Alquileres activos</h2>
-      {loading ? <p>Cargando...</p> : rentals.length === 0 ? <p>No hay alquileres activos.</p> : (
-        <table>
-          <thead><tr><th>Cliente</th><th>Producto</th><th>Inicio</th><th>Devolución prevista</th><th>Devolución</th></tr></thead>
-          <tbody>{rentals.map((rental) => <tr key={rental.id_alquiler}>
-            <td>{rental.cliente?.nombre}</td>
-            <td>{rental.producto?.nombre}</td>
-            <td>{rental.fecha_inicio}</td>
-            <td>{rental.fecha_devolucion_prevista}</td>
-            <td>
-              <input
-                type="date"
-                value={returnDates[rental.id_alquiler] || ''}
-                onChange={(event) => setReturnDates({ ...returnDates, [rental.id_alquiler]: event.target.value })}
-                required
-              />
-              <button type="button" onClick={() => saveReturn(rental)} disabled={!returnDates[rental.id_alquiler]}>Registrar devolución</button>
-            </td>
-          </tr>)}</tbody>
-        </table>
+      {error && (
+        <div role="alert" className="flex items-start gap-3 rounded-xl border border-red-400/30 bg-red-400/10 px-4 py-3 text-sm text-red-200">
+          <AlertTriangle className="mt-0.5 shrink-0" size={18} aria-hidden="true" />
+          <span>{error}</span>
+        </div>
       )}
+      {success && (
+        <div role="status" className="flex items-start gap-3 rounded-xl border border-emerald-400/30 bg-emerald-400/10 px-4 py-3 text-sm text-emerald-200">
+          <CheckCircle2 className="mt-0.5 shrink-0" size={18} aria-hidden="true" />
+          <span>{success}</span>
+        </div>
+      )}
+
+      {pendingFine && (
+        <section className="rounded-2xl border border-amber-300/30 bg-amber-300/10 p-5 sm:p-6">
+          <div className="flex items-start gap-3">
+            <AlertTriangle className="mt-1 shrink-0 text-amber-300" size={22} aria-hidden="true" />
+            <div className="min-w-0">
+              <p className="text-sm font-medium uppercase tracking-[0.16em] text-amber-200">Devolución con retraso</p>
+              <h2 className="mt-1 text-xl font-semibold text-foreground">Registrar multa del alquiler #{pendingFine.id_alquiler}</h2>
+              <p className="mt-2 text-amber-100">
+                El producto fue devuelto con <strong>{pendingFine.dias_retraso} días de retraso</strong>.
+              </p>
+            </div>
+          </div>
+          {fineError && <p className="mt-4 text-sm text-red-200">{fineError}</p>}
+          <form onSubmit={saveFine} className="mt-5 flex flex-col gap-3 sm:flex-row sm:items-end">
+            <label className="flex-1 text-sm font-medium text-foreground">
+              Motivo
+              <input
+                value={fineReason}
+                onChange={(event) => setFineReason(event.target.value)}
+                className="mt-2 h-11 w-full rounded-lg border border-white/10 bg-background px-3 text-foreground outline-none transition-colors placeholder:text-muted focus:border-accent"
+                placeholder="Ej. Entrega fuera del plazo"
+              />
+            </label>
+            <div className="flex gap-2">
+              <Button type="submit">Registrar multa</Button>
+              <Button type="button" variant="outline" onClick={() => setPendingFine(null)}>Omitir</Button>
+            </div>
+          </form>
+        </section>
+      )}
+
+      <section className="rounded-2xl border border-white/10 bg-surface p-5 sm:p-7">
+        <div className="mb-6 flex items-start gap-3">
+          <div className="rounded-xl bg-accent/15 p-2.5 text-accent">
+            <RotateCcw size={20} aria-hidden="true" />
+          </div>
+          <div>
+            <h2 className="text-xl font-semibold text-foreground">Registrar alquiler</h2>
+            <p className="mt-1 text-sm text-muted">Selecciona el cliente, el producto y el periodo del alquiler.</p>
+          </div>
+        </div>
+        <form onSubmit={saveRental} className="grid gap-5 md:grid-cols-2">
+          <label className="text-sm font-medium text-foreground">
+            <span className="flex items-center gap-2"><UserRound size={16} className="text-accent" aria-hidden="true" />Cliente</span>
+            <select name="id_cliente" value={form.id_cliente} onChange={updateField} required className="mt-2 h-11 w-full rounded-lg border border-white/10 bg-background px-3 text-foreground outline-none transition-colors focus:border-accent">
+              <option value="">Seleccione un cliente</option>
+              {clients.map((client) => <option key={client.id_cliente} value={client.id_cliente}>{client.nombre} - {client.documento}</option>)}
+            </select>
+          </label>
+          <label className="text-sm font-medium text-foreground">
+            <span className="flex items-center gap-2"><Gamepad2 size={16} className="text-accent" aria-hidden="true" />Producto disponible</span>
+            <select name="id_producto" value={form.id_producto} onChange={updateField} required className="mt-2 h-11 w-full rounded-lg border border-white/10 bg-background px-3 text-foreground outline-none transition-colors focus:border-accent">
+              <option value="">Seleccione un producto</option>
+              {products.map((product) => <option key={product.id_producto} value={product.id_producto}>{product.nombre} ({product.cantidad_disponible} disponibles)</option>)}
+            </select>
+          </label>
+          <label className="text-sm font-medium text-foreground">
+            <span className="flex items-center gap-2"><CalendarDays size={16} className="text-accent" aria-hidden="true" />Fecha de inicio</span>
+            <input type="date" name="fecha_inicio" value={form.fecha_inicio} onChange={updateField} required className="mt-2 h-11 w-full rounded-lg border border-white/10 bg-background px-3 text-foreground outline-none transition-colors focus:border-accent" />
+          </label>
+          <label className="text-sm font-medium text-foreground">
+            <span className="flex items-center gap-2"><Clock3 size={16} className="text-accent" aria-hidden="true" />Devolución prevista</span>
+            <input type="date" name="fecha_devolucion_prevista" value={form.fecha_devolucion_prevista} onChange={updateField} required className="mt-2 h-11 w-full rounded-lg border border-white/10 bg-background px-3 text-foreground outline-none transition-colors focus:border-accent" />
+          </label>
+          <div className="md:col-span-2 md:flex md:justify-end">
+            <Button type="submit">Registrar alquiler</Button>
+          </div>
+        </form>
+      </section>
+
+      <section>
+        <div className="mb-5 flex items-end justify-between gap-4">
+          <div>
+            <p className="mb-2 text-sm font-medium uppercase tracking-[0.18em] text-accent">Seguimiento</p>
+            <h2 className="text-2xl font-semibold text-foreground">Alquileres activos</h2>
+          </div>
+          {!loading && <span className="rounded-full bg-accent/15 px-3 py-1 text-sm font-medium text-accent">{rentals.length} activos</span>}
+        </div>
+        {loading ? (
+          <div className="rounded-2xl border border-white/10 bg-surface px-5 py-12 text-center text-muted">Cargando alquileres...</div>
+        ) : rentals.length === 0 ? (
+          <div className="rounded-2xl border border-dashed border-white/15 bg-surface/50 px-5 py-12 text-center">
+            <CalendarDays className="mx-auto text-muted" size={30} aria-hidden="true" />
+            <p className="mt-3 font-medium text-foreground">No hay alquileres activos</p>
+            <p className="mt-1 text-sm text-muted">Los nuevos alquileres aparecerán aquí.</p>
+          </div>
+        ) : (
+          <div className="grid gap-4">
+            {rentals.map((rental) => {
+              const delayDays = getActiveDelayDays(rental.fecha_devolucion_prevista)
+              return (
+                <article key={rental.id_alquiler} className="rounded-2xl border border-white/10 bg-surface p-5 shadow-lg shadow-black/10">
+                  <div className="flex flex-col gap-5 xl:flex-row xl:items-center xl:justify-between">
+                    <div className="min-w-0">
+                      <div className="flex flex-wrap items-center gap-2">
+                        <span className="rounded-full bg-accent/15 px-2.5 py-1 text-xs font-medium text-accent">Alquiler #{rental.id_alquiler}</span>
+                        {delayDays > 0 ? (
+                          <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-300/15 px-2.5 py-1 text-xs font-medium text-amber-200">
+                            <AlertTriangle size={14} aria-hidden="true" />
+                            {delayDays} {delayDays === 1 ? 'día' : 'días'} de retraso actual
+                          </span>
+                        ) : (
+                          <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-400/10 px-2.5 py-1 text-xs font-medium text-emerald-200">
+                            <Clock3 size={14} aria-hidden="true" />
+                            En plazo
+                          </span>
+                        )}
+                      </div>
+                      <h3 className="mt-3 truncate text-lg font-semibold text-foreground">{rental.producto?.nombre}</h3>
+                      <p className="mt-1 flex items-center gap-2 text-sm text-muted">
+                        <UserRound size={15} aria-hidden="true" />
+                        {rental.cliente?.nombre}
+                      </p>
+                      <div className="mt-4 flex flex-wrap gap-x-6 gap-y-2 text-sm">
+                        <p><span className="text-muted">Inicio:</span> <span className="text-foreground">{formatDate(rental.fecha_inicio)}</span></p>
+                        <p><span className="text-muted">Devolución prevista:</span> <span className="text-foreground">{formatDate(rental.fecha_devolucion_prevista)}</span></p>
+                      </div>
+                    </div>
+                    <div className="rounded-xl border border-white/10 bg-background/60 p-4 xl:min-w-[310px]">
+                      <label className="block text-sm font-medium text-foreground">
+                        Fecha real de devolución
+                        <input
+                          type="date"
+                          value={returnDates[rental.id_alquiler] || ''}
+                          onChange={(event) => setReturnDates({ ...returnDates, [rental.id_alquiler]: event.target.value })}
+                          required
+                          className="mt-2 h-11 w-full rounded-lg border border-white/10 bg-surface px-3 text-foreground outline-none transition-colors focus:border-accent"
+                        />
+                      </label>
+                      <Button type="button" className="mt-3 w-full" onClick={() => saveReturn(rental)} disabled={!returnDates[rental.id_alquiler]}>
+                        Registrar devolución
+                      </Button>
+                    </div>
+                  </div>
+                </article>
+              )
+            })}
+          </div>
+        )}
+      </section>
     </main>
   )
 }

@@ -146,15 +146,15 @@ function ProductForm({ product, categories, onSaved, onCancel }) {
             </label>
             <label className="text-sm text-muted">
               Precio de venta
-              <input type="number" min="0" step="0.01" name="precio_venta" value={form.precio_venta} onChange={updateField} required className="mt-2 h-11 w-full rounded-lg border border-white/10 bg-background px-3 text-foreground outline-none focus:border-accent" />
+              <input type="number" step="0.01" name="precio_venta" value={form.precio_venta} onChange={updateField} required className="mt-2 h-11 w-full rounded-lg border border-white/10 bg-background px-3 text-foreground outline-none focus:border-accent" />
             </label>
             <label className="text-sm text-muted">
               Precio de alquiler
-              <input type="number" min="0" step="0.01" name="precio_alquiler" value={form.precio_alquiler} onChange={updateField} required className="mt-2 h-11 w-full rounded-lg border border-white/10 bg-background px-3 text-foreground outline-none focus:border-accent" />
+              <input type="number" step="0.01" name="precio_alquiler" value={form.precio_alquiler} onChange={updateField} required className="mt-2 h-11 w-full rounded-lg border border-white/10 bg-background px-3 text-foreground outline-none focus:border-accent" />
             </label>
             <label className="text-sm text-muted">
               Cantidad disponible
-              <input type="number" min="0" step="1" name="cantidad_disponible" value={form.cantidad_disponible} onChange={updateField} required className="mt-2 h-11 w-full rounded-lg border border-white/10 bg-background px-3 text-foreground outline-none focus:border-accent" />
+              <input type="number" step="1" name="cantidad_disponible" value={form.cantidad_disponible} onChange={updateField} required className="mt-2 h-11 w-full rounded-lg border border-white/10 bg-background px-3 text-foreground outline-none focus:border-accent" />
             </label>
             <label className="text-sm text-muted">
               Estado

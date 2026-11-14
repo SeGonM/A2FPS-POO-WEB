@@ -93,7 +93,7 @@ function ProductBrowser({ type, onAddToCart }) {
         </div>
 
         {loading && <p className="rounded-2xl border border-foreground/10 bg-surface p-8 text-muted">Cargando productos...</p>}
-        {!loading && error && <p role="alert" className="rounded-2xl border border-foreground/10 bg-surface p-8 text-muted">{error}</p>}
+        {!loading && error && <p role="alert" className="rounded-2xl border border-red-400/30 bg-red-950/40 p-8 text-red-100">{error}</p>}
         {!loading && !error && products.length === 0 && (
           <p className="rounded-2xl border border-foreground/10 bg-surface p-8 text-muted">
             No hay productos que coincidan con el filtro o búsqueda actual.

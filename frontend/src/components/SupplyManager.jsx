@@ -22,6 +22,7 @@ function SupplyManager() {
   const [message, setMessage] = useState('')
   const [error, setError] = useState('')
   const [loading, setLoading] = useState(true)
+  const [isSubmitting, setIsSubmitting] = useState(false)
 
   useEffect(() => {
     async function loadInitialOptions() {
@@ -55,6 +56,7 @@ function SupplyManager() {
       return
     }
 
+    setIsSubmitting(true)
     try {
       await requestApi('/suministros', {
         method: 'POST',
@@ -70,6 +72,8 @@ function SupplyManager() {
       setForm({ ...emptySupply, fecha_suministro: getToday() })
     } catch (requestError) {
       setError(requestError.message)
+    } finally {
+      setIsSubmitting(false)
     }
   }
 
@@ -105,7 +109,11 @@ function SupplyManager() {
         </div>
       )}
 
-      {loading ? <p>Cargando opciones...</p> : (
+      {loading ? (
+        <div className="rounded-2xl border border-white/10 bg-surface px-6 py-12 text-center text-sm text-muted">
+          Cargando opciones...
+        </div>
+      ) : (
         <form onSubmit={saveSupply} className="rounded-2xl border border-white/10 bg-surface p-6 shadow-xl sm:p-8">
           <div className="mb-8 flex items-start gap-4">
             <div className="rounded-xl bg-accent/15 p-3 text-accent">
@@ -146,9 +154,9 @@ function SupplyManager() {
             <input name="fecha_suministro" type="date" value={form.fecha_suministro} onChange={updateField} required className="mt-2 h-11 w-full rounded-lg border border-white/10 bg-background px-3 text-foreground outline-none focus:border-accent" />
           </label>
           </div>
-          <button type="submit" className="mt-8 inline-flex h-11 items-center justify-center gap-2 rounded-lg bg-accent px-5 text-sm font-medium text-white transition-colors hover:bg-accent-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">
+          <button type="submit" disabled={isSubmitting} className="mt-8 inline-flex h-11 items-center justify-center gap-2 rounded-lg bg-accent px-5 text-sm font-medium text-white transition-colors hover:bg-accent-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:cursor-not-allowed disabled:opacity-60">
             <PackagePlus size={18} aria-hidden="true" />
-            Registrar suministro
+            {isSubmitting ? 'Registrando...' : 'Registrar suministro'}
           </button>
         </form>
       )}

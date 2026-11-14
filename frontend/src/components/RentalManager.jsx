@@ -57,6 +57,7 @@ function RentalManager() {
   const [error, setError] = useState('')
   const [success, setSuccess] = useState('')
   const [loading, setLoading] = useState(true)
+  const [isSubmitting, setIsSubmitting] = useState(false)
 
   async function loadData() {
     try {
@@ -91,6 +92,7 @@ function RentalManager() {
     event.preventDefault()
     setError('')
     setSuccess('')
+    setIsSubmitting(true)
     try {
       const rental = await requestApi('/alquileres', {
         method: 'POST',
@@ -107,12 +109,15 @@ function RentalManager() {
       setSuccess('Alquiler registrado correctamente.')
     } catch (requestError) {
       setError(requestError.message)
+    } finally {
+      setIsSubmitting(false)
     }
   }
 
   async function saveReturn(rental) {
     setError('')
     setSuccess('')
+    setIsSubmitting(true)
     try {
       const returned = await requestApi(`/alquileres/${rental.id_alquiler}/devoluciones`, {
         method: 'POST',
@@ -143,12 +148,15 @@ function RentalManager() {
       }
     } catch (requestError) {
       setError(requestError.message)
+    } finally {
+      setIsSubmitting(false)
     }
   }
 
   async function saveFine(event) {
     event.preventDefault()
     setFineError('')
+    setIsSubmitting(true)
     try {
       await requestApi('/multas', {
         method: 'POST',
@@ -163,6 +171,8 @@ function RentalManager() {
       setSuccess('Devolución y multa registradas correctamente.')
     } catch (requestError) {
       setFineError(requestError.message)
+    } finally {
+      setIsSubmitting(false)
     }
   }
 
@@ -249,8 +259,8 @@ function RentalManager() {
                 />
               </label>
               <div className="flex flex-wrap gap-2">
-                <Button type="submit">Registrar multa</Button>
-                <Button type="button" variant="outline" onClick={() => setPendingFine(null)}>Omitir</Button>
+                <Button type="submit" disabled={isSubmitting}>{isSubmitting ? 'Registrando...' : 'Registrar multa'}</Button>
+                <Button type="button" variant="outline" onClick={() => setPendingFine(null)} disabled={isSubmitting}>Omitir</Button>
               </div>
             </form>
           </div>
@@ -291,7 +301,7 @@ function RentalManager() {
             <input type="date" name="fecha_devolucion_prevista" value={form.fecha_devolucion_prevista} onChange={updateField} required className="mt-2 h-11 w-full rounded-lg border border-white/10 bg-background px-3 text-foreground outline-none transition-colors focus:border-accent" />
           </label>
           <div className="md:col-span-2 md:flex md:justify-end">
-            <Button type="submit">Registrar alquiler</Button>
+            <Button type="submit" disabled={isSubmitting}>{isSubmitting ? 'Registrando...' : 'Registrar alquiler'}</Button>
           </div>
         </form>
       </section>
@@ -355,8 +365,8 @@ function RentalManager() {
                           className="mt-2 h-11 w-full rounded-lg border border-white/10 bg-surface px-3 text-foreground outline-none transition-colors focus:border-accent"
                         />
                       </label>
-                      <Button type="button" className="mt-3 w-full" onClick={() => saveReturn(rental)} disabled={!returnDates[rental.id_alquiler]}>
-                        Registrar devolución
+                      <Button type="button" className="mt-3 w-full" onClick={() => saveReturn(rental)} disabled={isSubmitting || !returnDates[rental.id_alquiler]}>
+                        {isSubmitting ? 'Procesando...' : 'Registrar devolución'}
                       </Button>
                     </div>
                   </div>

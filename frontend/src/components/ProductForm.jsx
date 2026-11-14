@@ -127,15 +127,15 @@ function ProductForm({ product, categories, onSaved, onCancel }) {
             </label>
             <label className="text-sm text-muted sm:col-span-2">
               Nombre
-              <input name="nombre" value={form.nombre} onChange={updateField} required className="mt-2 h-11 w-full rounded-lg border border-white/10 bg-background px-3 text-foreground outline-none placeholder:text-muted/60 focus:border-accent" />
+              <input name="nombre" value={form.nombre} onChange={updateField} required className="mt-2 h-11 w-full rounded-lg border border-white/10 bg-background px-3 text-foreground outline-none placeholder:text-muted focus:border-accent" />
             </label>
             <label className="text-sm text-muted sm:col-span-2">
               Descripción
-              <textarea name="descripcion" value={form.descripcion || ''} onChange={updateField} rows="3" className="mt-2 w-full resize-none rounded-lg border border-white/10 bg-background px-3 py-3 text-foreground outline-none placeholder:text-muted/60 focus:border-accent" />
+              <textarea name="descripcion" value={form.descripcion || ''} onChange={updateField} rows="3" className="mt-2 w-full resize-none rounded-lg border border-white/10 bg-background px-3 py-3 text-foreground outline-none placeholder:text-muted focus:border-accent" />
             </label>
             <label className="text-sm text-muted">
               Plataforma {form.tipo_producto === 'VIDEOJUEGO' && <span className="text-accent">*</span>}
-              <input name="plataforma" value={form.plataforma || ''} onChange={updateField} required={form.tipo_producto === 'VIDEOJUEGO'} placeholder={form.tipo_producto === 'VIDEOJUEGO' ? 'Ej. PC, PS5' : 'Opcional'} className="mt-2 h-11 w-full rounded-lg border border-white/10 bg-background px-3 text-foreground outline-none placeholder:text-muted/60 focus:border-accent" />
+              <input name="plataforma" value={form.plataforma || ''} onChange={updateField} required={form.tipo_producto === 'VIDEOJUEGO'} placeholder={form.tipo_producto === 'VIDEOJUEGO' ? 'Ej. PC, PS5' : 'Opcional'} className="mt-2 h-11 w-full rounded-lg border border-white/10 bg-background px-3 text-foreground outline-none placeholder:text-muted focus:border-accent" />
             </label>
             <label className="text-sm text-muted">
               Imagen

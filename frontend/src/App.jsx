@@ -8,7 +8,6 @@ import Home from './components/Home'
 import Inventory from './components/Inventory'
 import Login from './components/Login'
 import Menu from './components/Menu'
-import ProductCatalog from './components/PublicCatalog'
 import ProductBrowser from './components/ProductBrowser'
 import ProtectedRoute from './components/ProtectedRoute'
 import RentalManager from './components/RentalManager'
@@ -64,14 +63,6 @@ function App() {
           <Route
             path="/"
             element={<ClientPage cartCount={cart.length}><Home /></ClientPage>}
-          />
-          <Route
-            path="/catalogo"
-            element={(
-              <ClientPage cartCount={cart.length}>
-                <ProductCatalog onAddToCart={addToCart} cartCount={cart.length} />
-              </ClientPage>
-            )}
           />
           <Route
             path="/juegos"

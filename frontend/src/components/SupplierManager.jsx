@@ -16,6 +16,7 @@ function SupplierManager() {
   const [editingId, setEditingId] = useState(null)
   const [error, setError] = useState('')
   const [loading, setLoading] = useState(true)
+  const [isSubmitting, setIsSubmitting] = useState(false)
 
   async function loadSuppliers() {
     try {
@@ -59,6 +60,7 @@ function SupplierManager() {
     const path = editingId ? `/proveedores/${editingId}` : '/proveedores'
     const method = editingId ? 'PUT' : 'POST'
 
+    setIsSubmitting(true)
     try {
       const savedSupplier = await requestApi(path, {
         method,
@@ -71,6 +73,8 @@ function SupplierManager() {
       resetForm()
     } catch (requestError) {
       setError(requestError.message)
+    } finally {
+      setIsSubmitting(false)
     }
   }
 
@@ -141,9 +145,9 @@ function SupplierManager() {
             <input name="correo" type="email" value={form.correo} onChange={updateField} className="mt-2 h-11 w-full rounded-lg border border-white/10 bg-background px-3 text-foreground outline-none focus:border-accent" />
           </label>
           <div className="flex flex-wrap gap-3 md:col-span-3">
-            <button type="submit" className="inline-flex h-11 items-center justify-center gap-2 rounded-lg bg-accent px-5 text-sm font-medium text-white transition-colors hover:bg-accent-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">
+            <button type="submit" disabled={isSubmitting} className="inline-flex h-11 items-center justify-center gap-2 rounded-lg bg-accent px-5 text-sm font-medium text-white transition-colors hover:bg-accent-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:cursor-not-allowed disabled:opacity-60">
               <Plus size={18} aria-hidden="true" />
-              {editingId ? 'Guardar cambios' : 'Registrar proveedor'}
+              {isSubmitting ? 'Guardando...' : editingId ? 'Guardar cambios' : 'Registrar proveedor'}
             </button>
             {editingId && (
               <button type="button" onClick={resetForm} className="h-11 rounded-lg border border-white/10 px-5 text-sm font-medium text-muted transition-colors hover:bg-white/5 hover:text-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">

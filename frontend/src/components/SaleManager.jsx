@@ -25,6 +25,7 @@ function SaleManager() {
   const [error, setError] = useState('')
   const [message, setMessage] = useState('')
   const [loading, setLoading] = useState(true)
+  const [isSubmitting, setIsSubmitting] = useState(false)
 
   const selectedProduct = products.find((product) => String(product.id_producto) === String(form.id_producto))
   const unitPrice = Number(selectedProduct?.precio_venta) || 0
@@ -63,6 +64,7 @@ function SaleManager() {
     setError('')
     setMessage('')
 
+    setIsSubmitting(true)
     try {
       const sale = await requestApi('/ventas/mostrador', {
         method: 'POST',
@@ -79,6 +81,8 @@ function SaleManager() {
       setProducts(await requestApi('/productos/disponibles'))
     } catch (requestError) {
       setError(requestError.message)
+    } finally {
+      setIsSubmitting(false)
     }
   }
 
@@ -167,8 +171,8 @@ function SaleManager() {
               <span className="text-sm font-medium text-muted">Total</span>
               <span className="text-2xl font-semibold tracking-[-0.03em] text-accent">{formatCurrency(total)}</span>
             </div>
-            <button type="submit" className="mt-8 h-11 rounded-lg bg-accent px-5 text-sm font-medium text-white transition-colors hover:bg-accent-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">
-              Confirmar venta
+            <button type="submit" disabled={isSubmitting} className="mt-8 h-11 rounded-lg bg-accent px-5 text-sm font-medium text-white transition-colors hover:bg-accent-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:cursor-not-allowed disabled:opacity-60">
+              {isSubmitting ? 'Registrando venta...' : 'Confirmar venta'}
             </button>
             <p className="mt-3 text-center text-xs leading-relaxed text-muted">El total se calcula con el precio actual y la cantidad seleccionada.</p>
           </aside>

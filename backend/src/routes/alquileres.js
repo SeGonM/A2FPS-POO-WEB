@@ -1,14 +1,14 @@
-const router = require('express').Router();
+const router = require("express").Router();
 const {
   createRental,
   listActiveRentals,
   createReturn,
-} = require('../controllers/alquileres');
-const { verifyToken, requireRole } = require('../middleware/auth');
+} = require("../controllers/alquileres");
+const { verifyToken, requireRole } = require("../middleware/auth");
 
-router.use(verifyToken, requireRole('EMPLEADO'));
-router.get('/', listActiveRentals);
-router.post('/', createRental);
-router.post('/:id/devoluciones', createReturn);
+router.use(verifyToken, requireRole("EMPLEADO"));
+router.get("/", listActiveRentals);
+router.post("/", createRental);
+router.post("/:id/devoluciones", createReturn);
 
 module.exports = router;

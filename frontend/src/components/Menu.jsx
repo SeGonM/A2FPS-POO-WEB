@@ -1,4 +1,4 @@
-import { ArrowRight, BarChart3, Boxes, Package, Users } from 'lucide-react'
+import { ArrowRight, BarChart3, Boxes, ClipboardList, Package, Users } from 'lucide-react'
 import { useNavigate } from 'react-router-dom'
 import { getUser } from '../auth'
 
@@ -30,6 +30,7 @@ function Menu() {
           <>
             <MenuCard icon={Package} label="Proveedores" description="Gestiona proveedores y suministros." onClick={() => navigate('/proveedores')} />
             <MenuCard icon={BarChart3} label="Panel de administrador" description="Consulta las estadísticas del negocio." onClick={() => navigate('/estadisticas')} />
+            <MenuCard icon={ClipboardList} label="Historial de operaciones" description="Consulta las escrituras realizadas por empleados." onClick={() => navigate('/historial')} />
           </>
         )}
       </section>

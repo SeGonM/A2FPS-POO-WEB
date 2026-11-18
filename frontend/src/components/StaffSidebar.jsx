@@ -1,4 +1,4 @@
-import { BarChart3, Boxes, CalendarDays, ClipboardList, HandCoins, Package, Users } from 'lucide-react'
+import { BarChart3, Boxes, CalendarDays, ClipboardList, HandCoins, History, Package, Users } from 'lucide-react'
 import { NavLink } from 'react-router-dom'
 
 const employeeNavigation = [
@@ -12,6 +12,7 @@ const employeeNavigation = [
 const administratorNavigation = [
   { to: '/proveedores', label: 'Proveedores', icon: Package },
   { to: '/estadisticas', label: 'Panel de administrador', icon: BarChart3 },
+  { to: '/historial', label: 'Historial de operaciones', icon: History },
 ]
 
 function StaffSidebar({ role }) {

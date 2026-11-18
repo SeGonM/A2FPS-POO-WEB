@@ -1,5 +1,5 @@
-require('dotenv').config();
-const sql = require('mssql');
+require("dotenv").config();
+const sql = require("mssql");
 
 const config = {
   server: process.env.DB_SERVER,
@@ -18,7 +18,7 @@ async function getPool() {
 
 async function probarConexion() {
   const p = await getPool();
-  await p.request().query('SELECT 1 AS ok');
+  await p.request().query("SELECT 1 AS ok");
 }
 
 module.exports = { sql, getPool, probarConexion };

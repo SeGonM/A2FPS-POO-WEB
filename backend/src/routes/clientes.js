@@ -6,8 +6,10 @@ const {
   deleteClient,
 } = require('../controllers/clientes');
 const { verifyToken, requireRole } = require('../middleware/auth');
+const auditarEscriturasEmpleado = require('../middleware/auditarEscriturasEmpleado');
 
 router.use(verifyToken, requireRole('EMPLEADO'));
+router.use(auditarEscriturasEmpleado);
 router.get('/', listClients);
 router.post('/', createClient);
 router.put('/:id', updateClient);

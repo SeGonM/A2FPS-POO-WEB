@@ -4,6 +4,7 @@ import ClientHeader from './components/ClientHeader'
 import ClientSidebar from './components/ClientSidebar'
 import ClientManager from './components/ClientManager'
 import FineManager from './components/FineManager'
+import HistoryManager from './components/HistoryManager'
 import Home from './components/Home'
 import Inventory from './components/Inventory'
 import Login from './components/Login'
@@ -103,6 +104,7 @@ function App() {
           <Route path="/suministros" element={<StaffPage adminOnly><SupplyManager /></StaffPage>} />
           <Route path="/estadisticas" element={<StaffPage adminOnly><StatisticsDashboard /></StaffPage>} />
           <Route path="/graficos-proveedores" element={<StaffPage adminOnly><SupplierCharts /></StaffPage>} />
+          <Route path="/historial" element={<StaffPage adminOnly><HistoryManager /></StaffPage>} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
         <Toaster />

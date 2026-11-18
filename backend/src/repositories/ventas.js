@@ -69,7 +69,16 @@ async function createCounterSale({ id_cliente, id_producto, cantidad, id_usuario
       `);
 
     await transaction.commit();
-    return new Venta(saleResult.recordset[0]);
+    return {
+      venta: new Venta(saleResult.recordset[0]),
+      cliente: client,
+      detalles: [{
+        nombre_producto: product.nombre,
+        cantidad: sale.cantidad,
+        precio_unitario: sale.precio_unitario,
+        total: sale.total,
+      }],
+    };
   } catch (error) {
     if (transactionStarted) {
       await transaction.rollback();
@@ -88,6 +97,7 @@ async function createSelfServiceSale({ cliente, lineas }) {
     transactionStarted = true;
     const savedClient = await clientRepository.findOrCreate(cliente, transaction);
     const sales = [];
+    const detalles = [];
 
     for (const linea of lineas) {
       const product = await productRepository.findById(linea.id_producto, transaction);
@@ -147,10 +157,16 @@ async function createSelfServiceSale({ cliente, lineas }) {
         `);
 
       sales.push(new Venta(saleResult.recordset[0]));
+      detalles.push({
+        nombre_producto: product.nombre,
+        cantidad: sale.cantidad,
+        precio_unitario: sale.precio_unitario,
+        total: sale.total,
+      });
     }
 
     await transaction.commit();
-    return { cliente: savedClient, ventas: sales };
+    return { cliente: savedClient, ventas: sales, detalles };
   } catch (error) {
     if (transactionStarted) {
       await transaction.rollback();

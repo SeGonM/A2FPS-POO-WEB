@@ -1,5 +1,6 @@
 const Cliente = require('../models/Cliente');
 const ventaRepository = require('../repositories/ventas');
+const { sendPurchaseConfirmation } = require('../services/correoConfirmacion');
 const { isPositiveInteger, isNonEmptyArray } = require('../utils/validation');
 
 function validateCounterSaleBody(body) {
@@ -37,13 +38,17 @@ async function createCounterSale(req, res) {
   if (validationError) return res.status(400).json({ error: validationError });
 
   try {
-    const sale = await ventaRepository.createCounterSale({
+    const result = await ventaRepository.createCounterSale({
       id_cliente: Number(req.body.id_cliente),
       id_producto: Number(req.body.id_producto),
       cantidad: Number(req.body.cantidad),
       id_usuario: req.user.id_usuario,
     });
-    return res.status(201).json(sale);
+    await sendPurchaseConfirmation({
+      cliente: result.cliente,
+      detalles: result.detalles,
+    });
+    return res.status(201).json(result.venta);
   } catch (error) {
     if (error.message === 'El cliente no existe.' ||
         error.message === 'El producto no existe.') {
@@ -69,7 +74,14 @@ async function createSelfServiceSale(req, res) {
         cantidad: Number(linea.cantidad),
       })),
     });
-    return res.status(201).json(result);
+    await sendPurchaseConfirmation({
+      cliente: result.cliente,
+      detalles: result.detalles,
+    });
+    return res.status(201).json({
+      cliente: result.cliente,
+      ventas: result.ventas,
+    });
   } catch (error) {
     if (error.number === 2627 || error.number === 2601) {
       return res.status(409).json({ error: 'El documento del cliente ya existe.' });

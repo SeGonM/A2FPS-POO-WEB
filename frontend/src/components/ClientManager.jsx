@@ -11,10 +11,10 @@ const emptyClient = {
 
 function getValidationMessage(message) {
   if (message.includes('Ya existe un cliente con ese documento')) {
-    return `RN01: ${message}`
+    return message
   }
   if (message.includes('son obligatorios')) {
-    return `RN02: ${message}`
+    return message
   }
   return message
 }
@@ -76,7 +76,7 @@ function ClientManager() {
     setError('')
 
     if (Object.values(form).some((value) => !value.trim())) {
-      setError('RN02: Nombre, documento, teléfono y correo son obligatorios.')
+      setError('Nombre, documento, teléfono y correo son obligatorios.')
       return
     }
 

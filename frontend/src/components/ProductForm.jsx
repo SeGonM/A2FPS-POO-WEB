@@ -51,7 +51,7 @@ function ProductForm({ product, categories, onSaved, onCancel }) {
     for (const [field, label] of numericFields) {
       const value = Number(form[field])
       if (!Number.isFinite(value) || value < 0) {
-        return `RN05: ${label} no puede ser negativo y debe ser un número válido.`
+        return `${label} no puede ser negativo y debe ser un número válido.`
       }
     }
     return ''

@@ -56,7 +56,7 @@ function Inventory() {
       setProducts((current) => current.filter((item) => item.id_producto !== product.id_producto))
     } catch (requestError) {
       const message = requestError.message.includes('historial')
-        ? `RN19: ${requestError.message}`
+        ? requestError.message
         : requestError.message
       setError(message)
     }

@@ -33,7 +33,7 @@ function Toast({ id, title, description, variant, onDismiss }) {
       role={variant === 'destructive' ? 'alert' : 'status'}
       className={`pointer-events-auto relative w-full max-w-sm rounded-xl border p-4 pr-10 shadow-2xl ${
         variant === 'destructive'
-          ? 'border-red-400/30 bg-red-950/90 text-red-50'
+          ? 'border-red-400/30 bg-red-50 text-red-700'
           : 'border-accent/40 bg-surface text-foreground'
       }`}
     >

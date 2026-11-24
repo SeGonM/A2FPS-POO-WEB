@@ -16,15 +16,15 @@ function SupplierComparisonChart({ suppliers }) {
     <div className="h-[360px] min-h-[280px] w-full">
       <ResponsiveContainer width="100%" height="100%">
         <BarChart data={suppliers} margin={{ top: 12, right: 12, left: -16, bottom: 8 }}>
-          <CartesianGrid stroke="rgba(250, 250, 250, 0.08)" vertical={false} />
-          <XAxis dataKey="nombre" tick={{ fill: '#A1A1AA', fontSize: 12 }} tickLine={false} axisLine={false} />
-          <YAxis allowDecimals={false} tick={{ fill: '#A1A1AA', fontSize: 12 }} tickLine={false} axisLine={false} />
+          <CartesianGrid stroke="rgba(24, 24, 27, 0.08)" vertical={false} />
+          <XAxis dataKey="nombre" tick={{ fill: '#52525B', fontSize: 12 }} tickLine={false} axisLine={false} />
+          <YAxis allowDecimals={false} tick={{ fill: '#52525B', fontSize: 12 }} tickLine={false} axisLine={false} />
           <Tooltip
             contentStyle={{
-              backgroundColor: '#1E1A27',
-              border: '1px solid rgba(250, 250, 250, 0.12)',
+              backgroundColor: '#F7F5FB',
+              border: '1px solid rgba(24, 24, 27, 0.12)',
               borderRadius: '0.5rem',
-              color: '#FAFAFA',
+              color: '#18181B',
             }}
             cursor={{ fill: 'rgba(139, 92, 246, 0.08)' }}
           />
@@ -67,7 +67,7 @@ function SupplierCharts() {
         </button>
       </p>
       <h1 className="mt-8 text-3xl font-semibold tracking-tight text-foreground">Gráficos de proveedores</h1>
-      {error && <p role="alert" className="mt-4 rounded-xl border border-red-400/30 bg-red-950/40 px-4 py-3 text-sm text-red-100">{error}</p>}
+      {error && <p role="alert" className="mt-4 rounded-xl border border-red-400/30 bg-red-50 px-4 py-3 text-sm text-red-700">{error}</p>}
       {loading ? (
         <div className="mt-8 rounded-xl border border-white/10 bg-surface px-6 py-12 text-center text-sm text-muted">
           Cargando gráficos...

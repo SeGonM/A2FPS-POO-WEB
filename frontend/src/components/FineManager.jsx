@@ -70,7 +70,7 @@ function FineManager() {
       </div>
 
       {error && (
-        <div role="alert" className="mb-6 flex items-start gap-3 rounded-xl border border-red-400/30 bg-red-950/40 p-4 text-sm text-red-100">
+        <div role="alert" className="mb-6 flex items-start gap-3 rounded-xl border border-red-400/30 bg-red-50 p-4 text-sm text-red-700">
           <AlertTriangle className="mt-0.5 shrink-0 text-red-300" size={18} aria-hidden="true" />
           <span>{error}</span>
         </div>
@@ -91,7 +91,7 @@ function FineManager() {
           </div>
           <div className="divide-y divide-white/5">
             {fines.map((fine) => (
-              <article key={fine.id_multa} className="grid gap-5 px-6 py-5 transition-colors hover:bg-white/[0.025] lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1.5fr)_auto_auto] lg:items-center">
+              <article key={fine.id_multa} className="grid gap-5 px-6 py-5 transition-colors hover:bg-accent/5 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1.5fr)_auto_auto] lg:items-center">
                 <div className="min-w-0">
                   <div className="flex items-center gap-2 text-sm font-medium text-foreground">
                     <UserRound size={16} className="shrink-0 text-accent" aria-hidden="true" />

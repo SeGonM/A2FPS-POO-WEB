@@ -97,7 +97,7 @@ function ProductForm({ product, categories, onSaved, onCancel }) {
   }
 
   return (
-    <div className="fixed inset-0 z-[80] flex items-start justify-center overflow-y-auto bg-black/70 px-4 py-8 backdrop-blur-sm sm:items-center">
+    <div className="fixed inset-0 z-[80] flex items-start justify-center overflow-y-auto bg-foreground/20 px-4 py-8 backdrop-blur-sm sm:items-center">
       <div role="dialog" aria-modal="true" aria-labelledby="product-form-title" className="w-full max-w-2xl rounded-2xl border border-white/10 bg-surface shadow-2xl">
         <div className="flex items-start justify-between border-b border-white/10 px-6 py-5">
           <div>
@@ -109,7 +109,7 @@ function ProductForm({ product, categories, onSaved, onCancel }) {
           </button>
         </div>
         <form onSubmit={handleSubmit} className="space-y-5 p-6">
-          {error && <p role="alert" className="rounded-lg border border-red-400/30 bg-red-950/40 px-4 py-3 text-sm text-red-100">{error}</p>}
+          {error && <p role="alert" className="rounded-lg border border-red-400/30 bg-red-50 px-4 py-3 text-sm text-red-700">{error}</p>}
           <div className="grid gap-5 sm:grid-cols-2">
             <label className="text-sm text-muted">
               Categoría

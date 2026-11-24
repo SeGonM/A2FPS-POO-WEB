@@ -105,7 +105,7 @@ function SaleManager() {
         <p className="mt-2 max-w-2xl text-sm text-muted">Registra una venta presencial y revisa el total antes de confirmarla.</p>
       </div>
 
-      {error && <p role="alert" className="mb-6 rounded-xl border border-red-400/30 bg-red-950/40 px-4 py-3 text-sm text-red-100">{error}</p>}
+      {error && <p role="alert" className="mb-6 rounded-xl border border-red-400/30 bg-red-50 px-4 py-3 text-sm text-red-700">{error}</p>}
       {message && <p role="status" className="mb-6 rounded-xl border border-emerald-400/30 bg-emerald-950/30 px-4 py-3 text-sm text-emerald-100">{message}</p>}
 
       {loading ? (

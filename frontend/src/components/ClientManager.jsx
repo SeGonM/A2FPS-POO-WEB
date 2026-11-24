@@ -136,7 +136,7 @@ function ClientManager() {
       </div>
 
       {error && (
-        <div role="alert" className="mb-6 flex items-start gap-3 rounded-xl border border-red-400/30 bg-red-950/40 p-4 text-sm text-red-100">
+        <div role="alert" className="mb-6 flex items-start gap-3 rounded-xl border border-red-400/30 bg-red-50 p-4 text-sm text-red-700">
           <AlertTriangle className="mt-0.5 shrink-0 text-red-300" size={18} aria-hidden="true" />
           <span>{error}</span>
         </div>
@@ -156,7 +156,7 @@ function ClientManager() {
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full min-w-[760px] text-left text-sm">
-              <thead className="border-b border-white/10 bg-white/[0.02] text-xs uppercase tracking-[0.12em] text-muted">
+              <thead className="border-b border-foreground/10 bg-surface text-xs uppercase tracking-[0.12em] text-muted">
                 <tr>
                   <th className="px-6 py-4 font-medium">Nombre</th>
                   <th className="px-6 py-4 font-medium">Documento</th>
@@ -167,7 +167,7 @@ function ClientManager() {
               </thead>
               <tbody className="divide-y divide-white/5">
                 {clients.map((client) => (
-                  <tr key={client.id_cliente} className="transition-colors hover:bg-white/[0.025]">
+                  <tr key={client.id_cliente} className="transition-colors hover:bg-accent/5">
                     <td className="px-6 py-4 font-medium text-foreground">{client.nombre}</td>
                     <td className="px-6 py-4 text-muted">{client.documento}</td>
                     <td className="px-6 py-4 text-muted">{client.telefono}</td>
@@ -190,7 +190,7 @@ function ClientManager() {
       </section>
 
       {isFormOpen && (
-        <div className="fixed inset-0 z-[80] flex items-center justify-center bg-black/70 px-4 backdrop-blur-sm">
+        <div className="fixed inset-0 z-[80] flex items-center justify-center bg-foreground/20 px-4 backdrop-blur-sm">
           <div role="dialog" aria-modal="true" aria-labelledby="client-form-title" className="w-full max-w-lg rounded-2xl border border-white/10 bg-surface shadow-2xl">
             <div className="flex items-start justify-between border-b border-white/10 px-6 py-5">
               <div>
@@ -203,7 +203,7 @@ function ClientManager() {
               </button>
             </div>
             <form onSubmit={saveClient} className="space-y-5 p-6">
-              {error && <p role="alert" className="rounded-lg border border-red-400/30 bg-red-950/40 px-4 py-3 text-sm text-red-100">{error}</p>}
+              {error && <p role="alert" className="rounded-lg border border-red-400/30 bg-red-50 px-4 py-3 text-sm text-red-700">{error}</p>}
               <div className="grid gap-5 sm:grid-cols-2">
                 <label className="block text-sm text-muted">
                   Nombre

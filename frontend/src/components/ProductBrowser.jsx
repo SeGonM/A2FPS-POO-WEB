@@ -93,7 +93,7 @@ function ProductBrowser({ type, onAddToCart }) {
         </div>
 
         {loading && <p className="rounded-2xl border border-foreground/10 bg-surface p-8 text-muted">Cargando productos...</p>}
-        {!loading && error && <p role="alert" className="rounded-2xl border border-red-400/30 bg-red-950/40 p-8 text-red-100">{error}</p>}
+        {!loading && error && <p role="alert" className="rounded-2xl border border-red-400/30 bg-red-50 p-8 text-red-700">{error}</p>}
         {!loading && !error && products.length === 0 && (
           <p className="rounded-2xl border border-foreground/10 bg-surface p-8 text-muted">
             No hay productos que coincidan con el filtro o búsqueda actual.
@@ -120,6 +120,10 @@ function ProductBrowser({ type, onAddToCart }) {
                   )}
                 </div>
                 <div className="p-4">
+                  <h3 className="line-clamp-2 min-h-12 text-base font-medium text-foreground">{product.nombre}</h3>
+                  <p className="mt-2 line-clamp-2 min-h-10 text-sm leading-5 text-muted">
+                    {product.descripcion || 'Sin descripción.'}
+                  </p>
                   <p className="text-lg font-medium text-foreground">${Number(product.precio_venta).toFixed(2)}</p>
                 </div>
               </button>

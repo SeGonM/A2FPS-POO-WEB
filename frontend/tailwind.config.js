@@ -4,12 +4,12 @@ export default {
   theme: {
     extend: {
       colors: {
-        background: '#141318',
-        surface: '#1E1A27',
-        foreground: '#FAFAFA',
-        muted: '#A1A1AA',
+        background: '#FFFFFF',
+        surface: '#F7F5FB',
+        foreground: '#18181B',
+        muted: '#52525B',
         accent: '#8B5CF6',
-        'accent-hover': '#A78BFA',
+        'accent-hover': '#7C3AED',
       },
       fontFamily: {
         sans: ['Inter', 'sans-serif'],

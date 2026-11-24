@@ -119,7 +119,7 @@ function SupplierManager() {
       </div>
 
       {error && (
-        <div role="alert" className="mb-6 flex items-start gap-3 rounded-xl border border-red-400/30 bg-red-950/40 p-4 text-sm text-red-100">
+        <div role="alert" className="mb-6 flex items-start gap-3 rounded-xl border border-red-400/30 bg-red-50 p-4 text-sm text-red-700">
           <AlertTriangle className="mt-0.5 shrink-0 text-red-300" size={18} aria-hidden="true" />
           <span>{error}</span>
         </div>
@@ -168,7 +168,7 @@ function SupplierManager() {
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full min-w-[680px] text-left text-sm">
-              <thead className="border-b border-white/10 bg-white/[0.02] text-xs uppercase tracking-[0.12em] text-muted">
+              <thead className="border-b border-foreground/10 bg-surface text-xs uppercase tracking-[0.12em] text-muted">
                 <tr>
                   <th className="px-6 py-4 font-medium">Proveedor</th>
                   <th className="px-6 py-4 font-medium">Teléfono</th>
@@ -178,7 +178,7 @@ function SupplierManager() {
               </thead>
               <tbody className="divide-y divide-white/5">
                 {suppliers.map((supplier) => (
-                  <tr key={supplier.id_proveedor} className="transition-colors hover:bg-white/[0.025]">
+                  <tr key={supplier.id_proveedor} className="transition-colors hover:bg-accent/5">
                     <td className="px-6 py-4 font-medium text-foreground">{supplier.nombre}</td>
                     <td className="px-6 py-4 text-muted">{supplier.telefono || '—'}</td>
                     <td className="px-6 py-4 text-muted">{supplier.correo || '—'}</td>

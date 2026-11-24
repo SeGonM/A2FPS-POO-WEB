@@ -85,6 +85,9 @@ function TrendingProducts() {
                 Más vendido
               </span>
               <h3 className="mt-4 text-2xl font-semibold text-foreground">{products[0].nombre}</h3>
+              <p className="mt-2 line-clamp-2 text-sm leading-6 text-muted">
+                {products[0].descripcion || 'Sin descripción.'}
+              </p>
               <p className="mt-3 text-lg text-foreground">${Number(products[0].precio).toFixed(2)}</p>
               <p className="mt-2 text-sm text-muted">
                 {products[0].cantidad_vendida} {products[0].cantidad_vendida === 1 ? 'unidad vendida' : 'unidades vendidas'}
@@ -104,6 +107,9 @@ function TrendingProducts() {
                 />
                 <div className="p-5">
                   <h3 className="line-clamp-2 min-h-12 text-lg font-medium text-foreground">{product.nombre}</h3>
+                  <p className="mt-2 line-clamp-2 min-h-10 text-sm leading-5 text-muted">
+                    {product.descripcion || 'Sin descripción.'}
+                  </p>
                   <p className="mt-3 text-base text-foreground">${Number(product.precio).toFixed(2)}</p>
                   <p className="mt-1 text-sm text-muted">{product.cantidad_vendida} vendidas</p>
                 </div>

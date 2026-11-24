@@ -96,7 +96,7 @@ function Inventory() {
       </div>
 
       {error && (
-        <div role="alert" className="mb-6 flex items-start gap-3 rounded-xl border border-red-400/30 bg-red-950/40 p-4 text-sm text-red-100">
+        <div role="alert" className="mb-6 flex items-start gap-3 rounded-xl border border-red-400/30 bg-red-50 p-4 text-sm text-red-700">
           <AlertTriangle className="mt-0.5 shrink-0 text-red-300" size={18} aria-hidden="true" />
           <span>{error}</span>
         </div>
@@ -118,7 +118,7 @@ function Inventory() {
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full min-w-[760px] text-left text-sm">
-              <thead className="border-b border-white/10 bg-white/[0.02] text-xs uppercase tracking-[0.12em] text-muted">
+              <thead className="border-b border-foreground/10 bg-surface text-xs uppercase tracking-[0.12em] text-muted">
                 <tr>
                   <th className="px-6 py-4 font-medium">Nombre</th>
                   <th className="px-6 py-4 font-medium">Tipo</th>
@@ -130,7 +130,7 @@ function Inventory() {
               </thead>
               <tbody className="divide-y divide-white/5">
                 {products.map((product) => (
-                  <tr key={product.id_producto} className="transition-colors hover:bg-white/[0.025]">
+                  <tr key={product.id_producto} className="transition-colors hover:bg-accent/5">
                     <td className="px-6 py-4 font-medium text-foreground">{product.nombre}</td>
                     <td className="px-6 py-4 text-muted">{product.tipo_producto === 'VIDEOJUEGO' ? 'Videojuego' : 'Consola'}</td>
                     <td className="px-6 py-4 text-muted">{product.categoria}</td>

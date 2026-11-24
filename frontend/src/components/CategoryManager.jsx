@@ -85,7 +85,7 @@ function CategoryManager({ categories, onChanged }) {
           Nueva categoría
         </button>
       </div>
-      {error && <p role="alert" className="mx-6 mt-5 rounded-lg border border-red-400/30 bg-red-950/40 px-4 py-3 text-sm text-red-100">{error}</p>}
+      {error && <p role="alert" className="mx-6 mt-5 rounded-lg border border-red-400/30 bg-red-50 px-4 py-3 text-sm text-red-700">{error}</p>}
       {categories.length === 0 ? (
         <p className="px-6 py-10 text-center text-sm text-muted">Todavía no hay categorías registradas.</p>
       ) : (
@@ -96,7 +96,7 @@ function CategoryManager({ categories, onChanged }) {
             </thead>
             <tbody className="divide-y divide-white/5">
               {categories.map((category) => (
-                <tr key={category.id_categoria} className="transition-colors hover:bg-white/[0.025]">
+                <tr key={category.id_categoria} className="transition-colors hover:bg-accent/5">
                   <td className="px-6 py-4 font-medium text-foreground">{category.nombre}</td>
                   <td className="px-6 py-4 text-muted">{category.descripcion || 'Sin descripción'}</td>
                   <td className="px-6 py-4 text-right">
@@ -111,16 +111,16 @@ function CategoryManager({ categories, onChanged }) {
       )}
 
       {isFormOpen && (
-        <div className="fixed inset-0 z-[80] flex items-center justify-center bg-black/70 px-4 backdrop-blur-sm">
+        <div className="fixed inset-0 z-[80] flex items-center justify-center bg-foreground/20 px-4 backdrop-blur-sm">
           <div role="dialog" aria-modal="true" aria-labelledby="category-form-title" className="w-full max-w-lg rounded-2xl border border-white/10 bg-surface shadow-2xl">
             <div className="flex items-start justify-between border-b border-white/10 px-6 py-5">
               <div><p className="text-xs font-semibold uppercase tracking-[0.18em] text-accent">Inventario</p><h3 id="category-form-title" className="mt-1 text-xl font-semibold text-foreground">{editingId ? 'Editar categoría' : 'Nueva categoría'}</h3></div>
               <button type="button" onClick={closeForm} aria-label="Cerrar formulario" className="rounded-lg p-2 text-muted hover:bg-white/5 hover:text-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent"><X size={20} aria-hidden="true" /></button>
             </div>
             <form onSubmit={saveCategory} className="space-y-5 p-6">
-              {error && <p role="alert" className="rounded-lg border border-red-400/30 bg-red-950/40 px-4 py-3 text-sm text-red-100">{error}</p>}
-              <label className="block text-sm text-muted">Nombre<input name="nombre" value={form.nombre} onChange={updateField} required className="mt-2 h-11 w-full rounded-lg border border-white/10 bg-background px-3 text-foreground outline-none focus:border-accent" /></label>
-              <label className="block text-sm text-muted">Descripción<textarea name="descripcion" value={form.descripcion} onChange={updateField} rows="3" className="mt-2 w-full resize-none rounded-lg border border-white/10 bg-background px-3 py-3 text-foreground outline-none focus:border-accent" /></label>
+              {error && <p role="alert" className="rounded-lg border border-red-400/30 bg-red-50 px-4 py-3 text-sm text-red-700">{error}</p>}
+              <label className="block text-sm text-muted">Nombre<input name="nombre" value={form.nombre} onChange={updateField} required className="mt-2 h-11 w-full rounded-lg border border-foreground/10 bg-background px-3 text-foreground outline-none focus:border-accent" /></label>
+              <label className="block text-sm text-muted">Descripción<textarea name="descripcion" value={form.descripcion} onChange={updateField} rows="3" className="mt-2 w-full resize-none rounded-lg border border-foreground/10 bg-background px-3 py-3 text-foreground outline-none focus:border-accent" /></label>
               <div className="flex justify-end gap-3 border-t border-white/10 pt-5">
                 <button type="button" onClick={closeForm} className="h-11 rounded-lg border border-white/10 px-5 text-sm font-medium text-muted hover:bg-white/5 hover:text-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent">Cancelar</button>
                 <button type="submit" disabled={isSubmitting} className="h-11 rounded-lg bg-accent px-5 text-sm font-medium text-white hover:bg-accent-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent disabled:opacity-50">{isSubmitting ? 'Guardando...' : 'Guardar categoría'}</button>

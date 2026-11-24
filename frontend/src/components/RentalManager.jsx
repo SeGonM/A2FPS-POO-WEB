@@ -247,7 +247,7 @@ function RentalManager() {
             <p className="mt-4 text-sm text-muted">
               Producto: <span className="text-foreground">{pendingFine.producto?.nombre || 'No disponible'}</span>
             </p>
-            {fineError && <p role="alert" className="mt-4 rounded-lg border border-red-400/30 bg-red-950/40 px-4 py-3 text-sm text-red-100">{fineError}</p>}
+            {fineError && <p role="alert" className="mt-4 rounded-lg border border-red-400/30 bg-red-50 px-4 py-3 text-sm text-red-700">{fineError}</p>}
             <form onSubmit={saveFine} className="mt-5 space-y-4">
               <label className="block text-sm font-medium text-foreground">
                 Motivo

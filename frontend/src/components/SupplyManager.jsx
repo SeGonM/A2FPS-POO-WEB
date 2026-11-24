@@ -97,7 +97,7 @@ function SupplyManager() {
       </div>
 
       {error && (
-        <div role="alert" className="mb-6 flex items-start gap-3 rounded-xl border border-red-400/30 bg-red-950/40 p-4 text-sm text-red-100">
+        <div role="alert" className="mb-6 flex items-start gap-3 rounded-xl border border-red-400/30 bg-red-50 p-4 text-sm text-red-700">
           <AlertTriangle className="mt-0.5 shrink-0 text-red-300" size={18} aria-hidden="true" />
           <span>{error}</span>
         </div>

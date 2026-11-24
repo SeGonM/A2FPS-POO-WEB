@@ -108,13 +108,13 @@ function StatisticsDashboard() {
             <div className="h-[360px] min-h-[280px] w-full">
               <ResponsiveContainer width="100%" height="100%">
                 <BarChart data={chartData} margin={{ top: 12, right: 12, left: -16, bottom: 8 }}>
-                  <CartesianGrid stroke="rgba(250, 250, 250, 0.08)" vertical={false} />
-                  <XAxis dataKey="nombre" tick={{ fill: '#A1A1AA', fontSize: 12 }} tickLine={false} axisLine={false} />
-                  <YAxis allowDecimals={false} tick={{ fill: '#A1A1AA', fontSize: 12 }} tickLine={false} axisLine={false} />
+                  <CartesianGrid stroke="rgba(24, 24, 27, 0.08)" vertical={false} />
+                  <XAxis dataKey="nombre" tick={{ fill: '#52525B', fontSize: 12 }} tickLine={false} axisLine={false} />
+                  <YAxis allowDecimals={false} tick={{ fill: '#52525B', fontSize: 12 }} tickLine={false} axisLine={false} />
                   <Tooltip contentStyle={tooltipStyle} cursor={{ fill: 'rgba(139, 92, 246, 0.08)' }} />
-                  <Legend wrapperStyle={{ color: '#A1A1AA', fontSize: 13 }} />
+                  <Legend wrapperStyle={{ color: '#52525B', fontSize: 13 }} />
                   <Bar dataKey="vendidos" fill="#8B5CF6" name="Vendidos" radius={[4, 4, 0, 0]} />
-                  <Bar dataKey="alquilados" fill="#A78BFA" name="Alquilados" radius={[4, 4, 0, 0]} />
+                  <Bar dataKey="alquilados" fill="#7C3AED" name="Alquilados" radius={[4, 4, 0, 0]} />
                 </BarChart>
               </ResponsiveContainer>
             </div>
@@ -168,10 +168,10 @@ function ChartMessage({ children }) {
 }
 
 const tooltipStyle = {
-  backgroundColor: '#1E1A27',
-  border: '1px solid rgba(250, 250, 250, 0.12)',
+  backgroundColor: '#F7F5FB',
+  border: '1px solid rgba(24, 24, 27, 0.12)',
   borderRadius: '0.5rem',
-  color: '#FAFAFA',
+  color: '#18181B',
 }
 
 export default StatisticsDashboard

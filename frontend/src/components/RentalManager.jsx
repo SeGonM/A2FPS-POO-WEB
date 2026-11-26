@@ -12,6 +12,7 @@ import {
 } from 'lucide-react'
 import { useNavigate } from 'react-router-dom'
 import { requestApi } from '../api'
+import { formatCurrency } from '../formatCurrency'
 import { Button } from './ui/button'
 
 const emptyRental = {
@@ -36,13 +37,6 @@ function getActiveDelayDays(date) {
   return Math.max(0, Math.floor((currentDate - expectedDate) / 86400000))
 }
 
-function formatCurrency(value) {
-  return new Intl.NumberFormat('es-CO', {
-    style: 'currency',
-    currency: 'COP',
-    minimumFractionDigits: 2,
-  }).format(Number(value) || 0)
-}
 
 function RentalManager() {
   const navigate = useNavigate()
@@ -333,7 +327,7 @@ function RentalManager() {
                       <div className="flex flex-wrap items-center gap-2">
                         <span className="rounded-full bg-accent/15 px-2.5 py-1 text-xs font-medium text-accent">Alquiler #{rental.id_alquiler}</span>
                         {delayDays > 0 ? (
-                          <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-300/15 px-2.5 py-1 text-xs font-medium text-amber-200">
+                          <span className="inline-flex items-center gap-1.5 rounded-full bg-orange-100 px-2.5 py-1 text-xs font-medium text-orange-800">
                             <AlertTriangle size={14} aria-hidden="true" />
                             {delayDays} {delayDays === 1 ? 'día' : 'días'} de retraso actual
                           </span>

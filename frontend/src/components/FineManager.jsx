@@ -2,15 +2,8 @@ import { AlertTriangle, ArrowLeft, CheckCircle2, CircleDollarSign, FileWarning, 
 import { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { requestApi } from '../api'
+import { formatCurrency } from '../formatCurrency'
 import { Button } from './ui/button'
-
-function formatCurrency(value) {
-  return new Intl.NumberFormat('es-CO', {
-    style: 'currency',
-    currency: 'COP',
-    minimumFractionDigits: 2,
-  }).format(Number(value) || 0)
-}
 
 function FineManager() {
   const navigate = useNavigate()
@@ -110,7 +103,7 @@ function FineManager() {
                 <div className="flex flex-wrap items-center gap-3 lg:justify-end">
                   {fine.estado === 'PENDIENTE' ? (
                     <>
-                      <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-300/15 px-3 py-1 text-xs font-medium text-amber-200">
+                      <span className="inline-flex items-center gap-1.5 rounded-full bg-orange-100 px-3 py-1 text-xs font-medium text-orange-800">
                         <AlertTriangle size={14} aria-hidden="true" />
                         Pendiente
                       </span>

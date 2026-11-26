@@ -1,6 +1,7 @@
 import { AlertTriangle, Boxes, PackagePlus } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { requestApi } from '../api'
+import { formatCurrency } from '../formatCurrency'
 import CategoryManager from './CategoryManager'
 import ProductForm from './ProductForm'
 
@@ -134,7 +135,7 @@ function Inventory() {
                     <td className="px-6 py-4 font-medium text-foreground">{product.nombre}</td>
                     <td className="px-6 py-4 text-muted">{product.tipo_producto === 'VIDEOJUEGO' ? 'Videojuego' : 'Consola'}</td>
                     <td className="px-6 py-4 text-muted">{product.categoria}</td>
-                    <td className="px-6 py-4 text-foreground">${Number(product.precio_venta).toFixed(2)}</td>
+                    <td className="px-6 py-4 text-foreground">{formatCurrency(product.precio_venta)}</td>
                     <td className="px-6 py-4">
                       <span className={`rounded-full px-2.5 py-1 text-xs font-medium ${product.cantidad_disponible > 0 ? 'bg-accent/15 text-accent-hover' : 'bg-red-400/10 text-red-300'}`}>
                         {product.cantidad_disponible} disponible{product.cantidad_disponible === 1 ? '' : 's'}

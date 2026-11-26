@@ -1,19 +1,19 @@
-import { ChevronDown } from 'lucide-react'
-import useReveal from '../hooks/useReveal'
-import TrendingProducts from './TrendingProducts'
+import { ChevronDown } from "lucide-react";
+import useReveal from "../hooks/useReveal";
+import TrendingProducts from "./TrendingProducts";
 
-function RevealItem({ children, delay = 0, className = '' }) {
-  const [elementRef, isVisible] = useReveal()
+function RevealItem({ children, delay = 0, className = "" }) {
+  const [elementRef, isVisible] = useReveal();
 
   return (
     <div
       ref={elementRef}
-      className={`transition-all duration-[800ms] ease-out ${isVisible ? 'translate-y-0 opacity-100' : 'translate-y-6 opacity-0'} ${className}`}
+      className={`transition-all duration-[800ms] ease-out ${isVisible ? "translate-y-0 opacity-100" : "translate-y-6 opacity-0"} ${className}`}
       style={{ transitionDelay: `${delay}ms` }}
     >
       {children}
     </div>
-  )
+  );
 }
 
 function Home() {
@@ -34,7 +34,7 @@ function Home() {
           </RevealItem>
           <RevealItem delay={120} className="mt-6">
             <p className="max-w-[700px] text-xl font-medium leading-snug tracking-[-0.02em] text-foreground/90 drop-shadow-[0_2px_12px_rgba(255,255,255,0.8)] sm:text-2xl lg:text-[30px]">
-              Catálogo de videojuegos y consolas para comprar o alquilar, sin trámites.
+              Catálogo de videojuegos y consolas para comprar o alquilar.
             </p>
           </RevealItem>
           <RevealItem delay={240} className="mt-8">
@@ -59,7 +59,7 @@ function Home() {
         <TrendingProducts />
       </div>
     </main>
-  )
+  );
 }
 
-export default Home
+export default Home;

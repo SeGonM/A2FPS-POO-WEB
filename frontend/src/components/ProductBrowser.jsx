@@ -1,6 +1,7 @@
 import { Search } from 'lucide-react'
 import { useEffect, useMemo, useState } from 'react'
 import { buildImageUrl, requestApi } from '../api'
+import { formatCurrency } from '../formatCurrency'
 import ProductDetailDialog from './ProductDetailDialog'
 
 const pageConfig = {
@@ -124,7 +125,7 @@ function ProductBrowser({ type, onAddToCart }) {
                   <p className="mt-2 line-clamp-2 min-h-10 text-sm leading-5 text-muted">
                     {product.descripcion || 'Sin descripción.'}
                   </p>
-                  <p className="text-lg font-medium text-foreground">${Number(product.precio_venta).toFixed(2)}</p>
+                  <p className="text-lg font-medium text-foreground">{formatCurrency(product.precio_venta)}</p>
                 </div>
               </button>
             ))}

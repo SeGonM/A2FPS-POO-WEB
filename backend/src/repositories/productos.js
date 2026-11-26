@@ -58,12 +58,13 @@ async function findTrends(limit = 6) {
     .query(`
       SELECT TOP (@limite)
         p.nombre,
+        p.descripcion,
         p.imagen_url AS imagen,
         p.precio_venta AS precio,
         SUM(v.cantidad) AS cantidad_vendida
       FROM VENTA v
       INNER JOIN PRODUCTO p ON p.id_producto = v.id_producto
-      GROUP BY p.nombre, p.imagen_url, p.precio_venta
+      GROUP BY p.nombre, p.descripcion, p.imagen_url, p.precio_venta
       ORDER BY SUM(v.cantidad) DESC, p.nombre ASC
     `);
   return result.recordset;

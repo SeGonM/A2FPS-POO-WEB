@@ -1,4 +1,4 @@
-import { ArrowRight, BarChart3, Boxes, ClipboardList, Package, Users } from 'lucide-react'
+import { ArrowRight, BarChart3, Boxes, CalendarDays, ClipboardList, HandCoins, Package, Users } from 'lucide-react'
 import { useNavigate } from 'react-router-dom'
 import { getUser } from '../auth'
 
@@ -25,6 +25,9 @@ function Menu() {
           <>
             <MenuCard icon={Users} label="Clientes" description="Consulta y gestiona los clientes." onClick={() => navigate('/clientes')} />
             <MenuCard icon={Boxes} label="Inventario" description="Administra productos y categorías." onClick={() => navigate('/inventario')} />
+            <MenuCard icon={CalendarDays} label="Alquileres" description="Gestiona los alquileres y las devoluciones." onClick={() => navigate('/alquileres')} />
+            <MenuCard icon={ClipboardList} label="Multas" description="Consulta y administra las multas." onClick={() => navigate('/multas')} />
+            <MenuCard icon={HandCoins} label="Ventas de mostrador" description="Registra ventas realizadas en la tienda." onClick={() => navigate('/ventas')} />
           </>
         ) : (
           <>

@@ -2,6 +2,7 @@ import { ArrowLeft, Calculator, CircleDollarSign, ReceiptText, ShoppingCart, Use
 import { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { requestApi } from '../api'
+import { formatCurrency } from '../formatCurrency'
 
 const emptySale = {
   id_cliente: '',
@@ -9,13 +10,6 @@ const emptySale = {
   cantidad: 1,
 }
 
-function formatCurrency(value) {
-  return new Intl.NumberFormat('es-CO', {
-    style: 'currency',
-    currency: 'COP',
-    minimumFractionDigits: 2,
-  }).format(Number(value) || 0)
-}
 
 function SaleManager() {
   const navigate = useNavigate()

@@ -1,6 +1,7 @@
 import { BarChart3 } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { buildImageUrl, requestApi } from '../api'
+import { formatCurrency } from '../formatCurrency'
 import useReveal from '../hooks/useReveal'
 
 function ProductImage({ product, className }) {
@@ -78,7 +79,7 @@ function TrendingProducts() {
           <article className="flex flex-col overflow-hidden rounded-2xl border border-accent/40 bg-surface sm:flex-row">
             <ProductImage
               product={products[0]}
-              className="h-64 w-full object-cover sm:h-auto sm:min-h-64 sm:w-2/5"
+              className="h-56 w-full shrink-0 object-cover sm:w-1/3"
             />
             <div className="flex flex-1 flex-col justify-center p-6 sm:p-8">
               <span className="inline-flex rounded-full bg-accent/15 px-3 py-1 text-xs font-medium text-accent-hover">
@@ -88,7 +89,7 @@ function TrendingProducts() {
               <p className="mt-2 line-clamp-2 text-sm leading-6 text-muted">
                 {products[0].descripcion || 'Sin descripción.'}
               </p>
-              <p className="mt-3 text-lg text-foreground">${Number(products[0].precio).toFixed(2)}</p>
+              <p className="mt-3 text-lg text-foreground">{formatCurrency(products[0].precio)}</p>
               <p className="mt-2 text-sm text-muted">
                 {products[0].cantidad_vendida} {products[0].cantidad_vendida === 1 ? 'unidad vendida' : 'unidades vendidas'}
               </p>
@@ -110,7 +111,7 @@ function TrendingProducts() {
                   <p className="mt-2 line-clamp-2 min-h-10 text-sm leading-5 text-muted">
                     {product.descripcion || 'Sin descripción.'}
                   </p>
-                  <p className="mt-3 text-base text-foreground">${Number(product.precio).toFixed(2)}</p>
+                  <p className="mt-3 text-base text-foreground">{formatCurrency(product.precio)}</p>
                   <p className="mt-1 text-sm text-muted">{product.cantidad_vendida} vendidas</p>
                 </div>
               </article>

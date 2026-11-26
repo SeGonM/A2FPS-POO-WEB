@@ -1,4 +1,5 @@
 import { buildImageUrl } from '../api'
+import { formatCurrency } from '../formatCurrency'
 import {
   Dialog,
   DialogDescription,
@@ -58,11 +59,11 @@ function ProductDetailDialog({ product, onClose, onAddToCart }) {
                 <div className="grid grid-cols-2 gap-4">
                   <div>
                     <dt className="text-muted">Precio de venta</dt>
-                    <dd className="mt-1 text-lg font-medium text-foreground">${Number(product.precio_venta).toFixed(2)}</dd>
+                    <dd className="mt-1 text-lg font-medium text-foreground">{formatCurrency(product.precio_venta)}</dd>
                   </div>
                   <div>
                     <dt className="text-muted">Precio de alquiler</dt>
-                    <dd className="mt-1 text-foreground">${Number(product.precio_alquiler).toFixed(2)}</dd>
+                    <dd className="mt-1 text-foreground">{formatCurrency(product.precio_alquiler)}</dd>
                   </div>
                 </div>
                 <div>

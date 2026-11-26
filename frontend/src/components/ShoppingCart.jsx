@@ -2,6 +2,7 @@ import { Minus, PackageOpen, Plus, ShoppingCart as ShoppingCartIcon, Trash2 } fr
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { buildImageUrl, requestApi } from '../api'
+import { formatCurrency } from '../formatCurrency'
 import useToast from './ui/use-toast'
 
 const emptyCustomer = {
@@ -9,10 +10,6 @@ const emptyCustomer = {
   documento: '',
   telefono: '',
   correo: '',
-}
-
-function formatPrice(value) {
-  return `$${Number(value).toFixed(2)}`
 }
 
 function ShoppingCart({ cart, onChange, onPurchase }) {
@@ -135,9 +132,9 @@ function ShoppingCart({ cart, onChange, onPurchase }) {
                 </div>
                 <div className="min-w-0 flex-1">
                   <h2 className="truncate text-lg font-medium">{item.nombre}</h2>
-                  <p className="mt-1 text-sm text-muted">{formatPrice(item.precio_venta)} por unidad</p>
+                  <p className="mt-1 text-sm text-muted">{formatCurrency(item.precio_venta)} por unidad</p>
                   <p className="mt-3 text-sm font-medium text-foreground">
-                    Subtotal: {formatPrice(Number(item.precio_venta) * item.cantidad)}
+                    Subtotal: {formatCurrency(Number(item.precio_venta) * item.cantidad)}
                   </p>
                 </div>
                 <div className="flex items-center justify-between gap-5 sm:flex-col sm:items-end">
@@ -206,7 +203,7 @@ function ShoppingCart({ cart, onChange, onPurchase }) {
               <div className="mt-6 border-t border-foreground/10 pt-5">
                 <div className="flex items-center justify-between text-lg font-semibold">
                   <span>Total</span>
-                  <span>{formatPrice(total)}</span>
+                  <span>{formatCurrency(total)}</span>
                 </div>
                 <button
                   type="submit"
